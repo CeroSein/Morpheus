@@ -1,0 +1,73 @@
+---
+const questions = [
+  {
+    question: "Is Morpheus free?",
+    answer:
+      "Browsing and opening tools costs nothing. Each tool keeps its own licence and terms; entries will link to the upstream project and record what applies.",
+  },
+  {
+    question: "Do I need an account?",
+    answer:
+      "Not to browse or open a tool. If a tool requires an account, the entry will say so before you click.",
+  },
+  {
+    question: "Where do my files go?",
+    answer:
+      "Morpheus does not host your files. Tools are preferred when they work on your device; any server, account, or network requirement is stated in the entry.",
+  },
+  {
+    question: "Why is the catalog empty?",
+    answer:
+      "No pick has passed testing yet. The departments and tasks are open now so you can see the shape of the catalog. Tool entries appear only when the evidence does.",
+  },
+  {
+    question: "What is a subdomain?",
+    answer:
+      "Each tool will live at its own address, separate from this site. That gives it its own storage and permissions, so one tool cannot reach into another.",
+  },
+  {
+    question: "Can I use it on an old laptop or phone?",
+    answer:
+      "The front door is static and light. Each entry will state its hardware and network needs; some editors will ask more of your machine than others.",
+  },
+];
+---
+
+<section class="questions" id="questions" aria-labelledby="questions-title">
+  <div class="questions__layout">
+    <div class="questions__aside">
+      <p class="eyebrow">
+        <span class="eyebrow__num">No. 05</span>
+        <span class="eyebrow__text">The fine print</span>
+      </p>
+      <h2 class="section-title" id="questions-title" data-reveal>
+        Questions, <br />answered.
+      </h2>
+      <p data-reveal>
+        The short version of how the catalog works. The longer version will live
+        in each tool entry.
+      </p>
+
+      <div class="questions__card" data-reveal>
+        <p class="questions__card-title">The short answer</p>
+        <p>No account. No upload. Nothing to install.</p>
+        <a href="#index-card">Search the index &rarr;</a>
+      </div>
+    </div>
+
+    <div class="faq" data-reveal>
+      {questions.map((item, index) => (
+        <details>
+          <summary>
+            <span class="faq__num" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span class="faq__q">{item.question}</span>
+            <span class="faq__icon" aria-hidden="true">+</span>
+          </summary>
+          <p class="faq__a">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

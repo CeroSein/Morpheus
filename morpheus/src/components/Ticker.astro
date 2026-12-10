@@ -1,0 +1,34 @@
+---
+import { tickerTasks } from "../data/departments";
+---
+
+<div class="ticker">
+  <button
+    class="ticker__pause"
+    id="ticker-pause"
+    type="button"
+    aria-label="Pause the task ticker"
+    aria-pressed="false"
+  >
+    <span class="ticker__pause-icon" aria-hidden="true"></span>
+  </button>
+  <div class="ticker__viewport" aria-hidden="true">
+    <div class="ticker__track" id="ticker-track">
+      {[0, 1].map((copy) => (
+        <div class="ticker__group">
+          {tickerTasks.map((task) => (
+            <>
+              <span class="ticker__item">{task}</span>
+              <span class="ticker__star"></span>
+            </>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+  <a class="ticker__cap" href="#index-card">
+    <span class="ticker__cap-long">24 departments</span>
+    <span class="ticker__cap-short">Index</span>
+    <span aria-hidden="true">&darr;</span>
+  </a>
+</div>

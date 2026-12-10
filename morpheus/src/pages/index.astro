@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import Masthead from "../components/Masthead.astro";
+import Hero from "../components/Hero.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import Ticker from "../components/Ticker.astro";
+import Desks from "../components/Desks.astro";
+import Promise from "../components/Promise.astro";
+import Build from "../components/Build.astro";
+import Questions from "../components/Questions.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Base
+  title="Morpheus — The everyday browser tool catalog"
+  description="Find a capable browser tool for the task in front of you. Morpheus is a local-first catalog for documents, images, audio, video, code, and everyday files. No account. No upload."
+>
+  <Masthead />
+  <main id="main" tabindex="-1">
+    <Hero />
+    <HowItWorks />
+    <Ticker />
+    <Desks />
+    <Promise />
+    <Build />
+    <Questions />
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  import "../scripts/catalog";
+</script>

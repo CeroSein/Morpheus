@@ -1,0 +1,122 @@
+---
+const releaseTest = [
+  "Open the tool in a current browser.",
+  "Import a real file, not a sample.",
+  "Do the task the entry promises.",
+  "Export a usable result.",
+  "Reopen it in a second reader.",
+  "Record the browser, hardware, and date.",
+];
+
+const buildLog = [
+  {
+    label: "Departments open",
+    meta: "24 of 24 indexed",
+    status: "Open",
+    tone: "open",
+  },
+  {
+    label: "Candidate testing",
+    meta: "Import, edit, export, reopen",
+    status: "In test",
+    tone: "test",
+  },
+  {
+    label: "First tool entries",
+    meta: "Only after evidence is recorded",
+    status: "Waiting",
+    tone: "wait",
+  },
+  {
+    label: "Personal workspace",
+    meta: "Planned after the catalog",
+    status: "Later",
+    tone: "later",
+  },
+];
+---
+
+<section class="build" id="build" aria-labelledby="build-title">
+  <div class="build__head" data-reveal>
+    <p class="eyebrow">
+      <span class="eyebrow__num">No. 04</span>
+      <span class="eyebrow__text eyebrow__text--olive">The build</span>
+    </p>
+    <h2 class="section-title build__title" id="build-title">
+      Tested before listed.
+    </h2>
+    <p class="build__lede">
+      The 24 departments are open. The tool picks are still on the bench. Every
+      entry will publish only after a maintainer has opened it, used it on a real
+      file, and written down what happened.
+    </p>
+  </div>
+
+  <div class="build__grid">
+    <div class="panel build__test" data-reveal>
+      <header class="panel__head">
+        <span>The release test</span>
+        <span>6 checks</span>
+      </header>
+      <div class="panel__body">
+        <p class="panel__intro">
+          What a tool must pass before it earns a line in the catalog.
+        </p>
+        <ol class="test-list">
+          {releaseTest.map((item) => <li>{item}</li>)}
+        </ol>
+        <p class="panel__foot">
+          No test, no listing. Unknowns stay visible.
+        </p>
+      </div>
+    </div>
+
+    <div class="build__log" data-reveal>
+      <span class="sticker build__sticker" aria-hidden="true">In progress</span>
+      <div class="panel">
+        <header class="panel__head">
+          <span>The build log</span>
+          <span>Rev. 2026&ndash;12</span>
+        </header>
+        <div class="panel__body">
+          {buildLog.map((row) => (
+            <div class="log-row">
+              <div class="log-row__text">
+                <span class="log-row__label">{row.label}</span>
+                <span class="log-row__meta">{row.meta}</span>
+              </div>
+              <span class={`log-row__status log-row__status--${row.tone}`}>
+                {row.status}
+              </span>
+            </div>
+          ))}
+          <p class="panel__foot">
+            The empty shelf is the honest one. Tool picks arrive with evidence,
+            not promises.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rooms" data-reveal>
+    <div class="rooms__front">
+      <p class="rooms__label">The front door</p>
+      <p class="rooms__name">Morpheus</p>
+      <p class="rooms__note">One index. One search. No file storage.</p>
+    </div>
+    <div class="rooms__arrow" aria-hidden="true">&rarr;</div>
+    <div class="rooms__back">
+      <p class="rooms__label">Independent rooms</p>
+      <p class="rooms__note">
+        Each tool will keep its own address, storage, and permissions. You
+        choose when to open it.
+      </p>
+      <div class="rooms__props">
+        <span>Own origin</span>
+        <span>Own storage</span>
+        <span>Own permissions</span>
+      </div>
+    </div>
+  </div>
+</section>

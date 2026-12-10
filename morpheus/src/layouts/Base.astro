@@ -1,0 +1,114 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#000000" />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const key = "morpheus-theme";
+        const media = window.matchMedia("(prefers-color-scheme: dark)");
+        let stored = null;
+        try {
+          stored = window.localStorage.getItem(key);
+        } catch (error) {
+          stored = null;
+        }
+        let hasPreference = stored === "light" || stored === "dark";
+        let theme = hasPreference
+          ? stored
+          : media.matches
+            ? "dark"
+            : "light";
+        let syncToggle = () => {};
+
+        const apply = (next) => {
+          theme = next;
+          root.dataset.theme = next;
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute("content", next === "dark" ? "#03080a" : "#000000");
+          }
+        };
+
+        root.classList.add("has-js");
+        apply(theme);
+
+        const onSystemChange = () => {
+          if (hasPreference) {
+            return;
+          }
+          apply(media.matches ? "dark" : "light");
+          syncToggle();
+        };
+
+        if (media.addEventListener) {
+          media.addEventListener("change", onSystemChange);
+        } else if (media.addListener) {
+          media.addListener(onSystemChange);
+        }
+
+        const start = () => {
+          const toggle = document.querySelector("[data-theme-toggle]");
+          if (!toggle) {
+            return;
+          }
+          const live = document.querySelector("[data-theme-live]");
+
+          syncToggle = () => {
+            const dark = theme === "dark";
+            const next = dark ? "light" : "dark";
+            toggle.setAttribute("aria-label", "Switch to " + next + " theme");
+            toggle.setAttribute("title", "Switch to " + next + " theme");
+          };
+
+          syncToggle();
+
+          toggle.addEventListener("click", () => {
+            const next = theme === "dark" ? "light" : "dark";
+            hasPreference = true;
+            try {
+              window.localStorage.setItem(key, next);
+            } catch (error) {
+              // The choice still applies for this page view.
+            }
+            apply(next);
+            syncToggle();
+            if (live) {
+              live.textContent =
+                (next === "dark" ? "Dark" : "Light") + " theme on.";
+            }
+          });
+        };
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", start, { once: true });
+        } else {
+          start();
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the catalog</a>
+    <div class="frame">
+      <slot />
+    </div>
+  </body>
+</html>

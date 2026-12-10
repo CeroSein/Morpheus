@@ -1,0 +1,80 @@
+---
+import { departments } from "../data/departments";
+---
+
+<aside class="index-wrap" aria-labelledby="index-title">
+  <div class="index-card" id="index-card">
+    <div class="sticker" aria-hidden="true">No sign-up</div>
+
+    <header class="index-card__head">
+      <h2 class="index-card__title" id="index-title">The index</h2>
+      <p class="index-card__count" aria-live="polite">
+        <span id="index-count">24</span>
+        <span id="index-count-label">departments</span>
+      </p>
+    </header>
+
+    <div class="index-card__body">
+      <ol class="index-list" id="index-list" aria-label="Department index">
+        {departments.map((department) => (
+          <li
+            class="index-list__item"
+            data-search={`${department.number} ${department.name} ${department.fullName} ${department.group} ${department.tasks.join(" ")}`.toLowerCase()}
+          >
+            <span class="index-list__num" aria-hidden="true">{department.number}</span>
+            <span class="index-list__name">{department.name}</span>
+            <span class="index-list__tasks">{department.tasks.join(" · ")}</span>
+          </li>
+        ))}
+      </ol>
+
+      <div class="index-empty" id="index-empty" hidden>
+        <p>No department matches that task yet.</p>
+        <button class="index-empty__clear" id="index-empty-clear" type="button">
+          Clear search
+        </button>
+      </div>
+    </div>
+
+    <div class="index-card__note">
+      <p class="index-card__note-title">The catalog is being built</p>
+      <p>
+        Departments are open now. Tool picks arrive only after we have tested
+        them ourselves.
+      </p>
+    </div>
+
+    <div class="index-card__foot">
+      <span class="index-card__serial">MOR&ndash;2026&ndash;01</span>
+      <svg
+        class="barcode"
+        viewBox="0 0 84 18"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <g fill="currentColor">
+          <rect x="0" width="2" height="18"></rect>
+          <rect x="4" width="1" height="18"></rect>
+          <rect x="7" width="3" height="18"></rect>
+          <rect x="12" width="1" height="18"></rect>
+          <rect x="15" width="2" height="18"></rect>
+          <rect x="20" width="4" height="18"></rect>
+          <rect x="26" width="1" height="18"></rect>
+          <rect x="29" width="2" height="18"></rect>
+          <rect x="33" width="3" height="18"></rect>
+          <rect x="39" width="1" height="18"></rect>
+          <rect x="42" width="2" height="18"></rect>
+          <rect x="46" width="4" height="18"></rect>
+          <rect x="52" width="1" height="18"></rect>
+          <rect x="55" width="2" height="18"></rect>
+          <rect x="60" width="3" height="18"></rect>
+          <rect x="65" width="1" height="18"></rect>
+          <rect x="68" width="4" height="18"></rect>
+          <rect x="74" width="1" height="18"></rect>
+          <rect x="77" width="2" height="18"></rect>
+          <rect x="81" width="3" height="18"></rect>
+        </g>
+      </svg>
+    </div>
+  </div>
+</aside>

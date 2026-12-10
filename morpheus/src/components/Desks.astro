@@ -1,0 +1,131 @@
+---
+const desks = [
+  {
+    number: "01",
+    audience: "Student desk",
+    tint: "sage",
+    icon: "student",
+    kicker: "The 11 p.m. essay",
+    lines: ["Outline, write,", "export."],
+    copy: "The essay is due at nine. You need a clean outline, a title page, and one PDF that opens on the school computer.",
+    tasks: ["outline an essay", "edit a docx", "ocr a scan", "merge PDFs"],
+  },
+  {
+    number: "02",
+    audience: "Teacher desk",
+    tint: "sky",
+    icon: "teacher",
+    kicker: "The Monday lesson",
+    lines: ["Plan it. Show it.", "Share it."],
+    copy: "One worksheet, one slideshow, one quiz. The copier is out, the projector works, and the file has to open on the school laptop.",
+    tasks: ["plan a lesson", "make a worksheet", "grade a quiz", "present a lesson"],
+  },
+  {
+    number: "03",
+    audience: "Office desk",
+    tint: "peach",
+    icon: "office",
+    kicker: "The Friday deck",
+    lines: ["Fix the file.", "Ship it."],
+    copy: "The deck needs three edits, the budget needs a new row, and the signed form has to go back before lunch.",
+    tasks: ["edit a pptx", "change a formula", "sign a PDF", "convert a file"],
+  },
+];
+---
+
+<section class="desks" id="desks" aria-labelledby="desks-title">
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol
+      id="icon-desk-student"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="square"
+    >
+      <path d="M4 20l1.1-4.6L16.6 3.9a1.9 1.9 0 012.7 2.7L7.8 18.1 4 20z"></path>
+      <path d="M14.4 6.1l3.5 3.5"></path>
+    </symbol>
+    <symbol
+      id="icon-desk-teacher"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="square"
+    >
+      <rect x="3" y="4" width="18" height="13"></rect>
+      <path d="M7 17v3M17 17v3M12 8v5M9 10.5h6"></path>
+    </symbol>
+    <symbol
+      id="icon-desk-office"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="square"
+    >
+      <rect x="3" y="8" width="18" height="12"></rect>
+      <path d="M9 8V6a2 2 0 012-2h2a2 2 0 012 2v2"></path>
+      <path d="M3 13h18M10 13v2h4v-2"></path>
+    </symbol>
+  </svg>
+
+  <div class="section-head">
+    <p class="eyebrow">
+      <span class="eyebrow__num">No. 02</span>
+      <span class="eyebrow__text eyebrow__text--salmon">The everyday desks</span>
+    </p>
+    <div class="section-head__row" data-reveal>
+      <h2 class="section-title" id="desks-title">
+        Three desks. <br />One front door.
+      </h2>
+      <p class="section-lede">
+        Morpheus is organized around the work, not the software. Start with the
+        desk you are sitting at, then follow the task. Every errand below filters
+        the department index.
+      </p>
+    </div>
+  </div>
+
+  <div class="desks__grid" data-reveal>
+    {desks.map((desk) => (
+      <article class={`desk desk--${desk.tint}`}>
+        <header class="desk__head">
+          <span class="desk__no">Desk No. {desk.number}</span>
+          <span class="desk__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <use href={`#icon-desk-${desk.icon}`} />
+            </svg>
+          </span>
+        </header>
+
+        <div class="desk__body">
+          <span class="desk__watermark" aria-hidden="true">{desk.number}</span>
+          <p class="desk__audience">{desk.audience}</p>
+          <p class="desk__kicker">{desk.kicker}</p>
+          <h3 class="desk__title">
+            {desk.lines[0]}{" "}<br />{desk.lines[1]}
+          </h3>
+          <p class="desk__copy">{desk.copy}</p>
+
+          <p class="desk__label">Try the errand</p>
+          <ul class="desk__tasks">
+            {desk.tasks.map((task) => (
+              <li>
+                <button class="desk-task" type="button" data-task={task}>
+                  {task}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <footer class="desk__foot">
+          <span>4 errands</span>
+          <span>Filters the index</span>
+        </footer>
+      </article>
+    ))}
+  </div>
+</section>

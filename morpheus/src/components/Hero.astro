@@ -1,0 +1,88 @@
+---
+import IndexCard from "./IndexCard.astro";
+import { quickTasks } from "../data/departments";
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__copy">
+    <p class="eyebrow">
+      <span class="eyebrow__num">No. 01</span>
+      <span class="eyebrow__text">The everyday tool catalog</span>
+    </p>
+
+    <h1 class="hero__title" id="hero-title">
+      <span class="line"><span>What are you</span></span>{" "}
+      <span class="line"><span>dreaming up?</span></span>
+    </h1>
+
+    <p class="hero__lede">
+      Morpheus gathers capable browser tools for the essay, the slideshow, the
+      photo, and the file that has to be done by Friday. Search by the task,
+      not the software.
+    </p>
+
+    <form class="search" id="catalog-search-form" role="search" novalidate>
+      <div class="search__box">
+        <div class="search__labelbar">
+          <label class="search__label" for="catalog-search">
+            Search the catalog by task
+          </label>
+          <span class="search__shortcut" aria-hidden="true">
+            Press <kbd>/</kbd>
+          </span>
+        </div>
+        <div class="search__row">
+          <input
+            class="search__input"
+            id="catalog-search"
+            name="q"
+            type="search"
+            placeholder="Try &ldquo;merge PDFs&rdquo; or &ldquo;crop a photo&rdquo;"
+            autocomplete="off"
+            spellcheck="false"
+            enterkeyhint="search"
+            aria-controls="index-list"
+            aria-describedby="search-hint"
+          />
+          <button class="search__submit" type="submit">
+            Find a tool
+            <span class="search__arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <span class="sr-only" id="search-hint">
+        Results update in the department index.
+      </span>
+
+      <div class="search__meta">
+        <span class="search__hint">Try</span>
+        {quickTasks.map((task) => (
+          <button class="task-link" type="button" data-task={task}>
+            {task}
+          </button>
+        ))}
+        <button class="search__clear" id="search-clear" type="button" hidden>
+          Clear
+        </button>
+      </div>
+    </form>
+
+    <p class="privacy">
+      <svg
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <rect x="3" y="7" width="10" height="7"></rect>
+        <path d="M5 7V5a3 3 0 0 1 6 0v2"></path>
+      </svg>
+      No account. No upload. Nothing to install.
+    </p>
+  </div>
+
+  <IndexCard />
+</section>
