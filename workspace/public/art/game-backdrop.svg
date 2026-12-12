@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Original gothic arch and crimson brushstroke backdrop">
+  <defs>
+    <radialGradient id="glow" cx="62%" cy="34%" r="62%">
+      <stop offset="0" stop-color="#4b1118"/>
+      <stop offset="0.42" stop-color="#1b080b"/>
+      <stop offset="1" stop-color="#070506"/>
+    </radialGradient>
+    <linearGradient id="slash" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b3272d" stop-opacity="0"/>
+      <stop offset="0.28" stop-color="#b3272d" stop-opacity="0.55"/>
+      <stop offset="0.72" stop-color="#5d1117" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#5d1117" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0.55" stop-color="#b3272d" stop-opacity="0"/>
+      <stop offset="0.82" stop-color="#b3272d" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#b3272d" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grain" width="180" height="180" patternUnits="userSpaceOnUse">
+      <filter id="noise">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" stitchTiles="stitch"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.75 0 0 0 0 0.6 0 0 0 0 0.55 0 0 0 0.055 0"/>
+      </filter>
+      <rect width="180" height="180" filter="url(#noise)"/>
+    </pattern>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+  <rect width="1600" height="1000" fill="url(#grain)"/>
+
+  <!-- Halo behind the arch -->
+  <circle cx="950" cy="360" r="330" fill="url(#halo)"/>
+
+  <!-- Crimson diagonal slashes -->
+  <g filter="url(#soft)" opacity="0.9">
+    <path d="M1080 -40 1340 160 1010 330 860 110Z" fill="url(#slash)"/>
+    <path d="M1330 300 1590 520 1320 650 1190 470Z" fill="url(#slash)" opacity="0.55"/>
+    <path d="M-80 640 170 560 300 760 40 850Z" fill="url(#slash)" opacity="0.4"/>
+  </g>
+
+  <!-- Gothic arch framework -->
+  <g fill="none" stroke="#7d262d" stroke-width="2" opacity="0.5">
+    <path d="M310 940V420C310 210 470 90 660 90H1000C1190 90 1330 220 1330 430V940"/>
+    <path d="M360 940V440C360 250 505 140 680 140H980C1160 140 1280 255 1280 450V940"/>
+    <path d="M430 940V470C430 320 545 225 695 225H965C1115 225 1210 325 1210 470V940"/>
+    <path d="M530 940V520C530 410 615 340 735 340H925C1045 340 1110 410 1110 520V940"/>
+  </g>
+
+  <g fill="none" stroke="#c9a96a" stroke-width="1" opacity="0.22">
+    <path d="M310 420C470 250 560 185 660 90"/>
+    <path d="M1330 430C1190 260 1110 190 1000 90"/>
+    <path d="M430 470C545 330 600 275 695 225"/>
+    <path d="M1210 470C1115 340 1045 280 965 225"/>
+    <path d="M510 940 510 565C510 490 565 440 650 440H1010C1095 440 1150 490 1150 565V940"/>
+    <path d="M590 940V610C590 560 625 530 680 530H980C1035 530 1070 560 1070 610V940"/>
+  </g>
+
+  <!-- Vertical tracery -->
+  <g stroke="#7d262d" stroke-width="1" opacity="0.32">
+    <path d="M680 140V940"/>
+    <path d="M980 140V940"/>
+    <path d="M805 90V340"/>
+    <path d="M855 90V340"/>
+    <path d="M650 440V940"/>
+    <path d="M1010 440V940"/>
+  </g>
+
+  <!-- Thorn flourishes -->
+  <g fill="none" stroke="#b3272d" stroke-width="1.6" opacity="0.38">
+    <path d="M210 940C270 800 240 690 160 640C245 660 300 610 320 520C330 610 390 660 470 655C395 700 370 790 390 885"/>
+    <path d="M1410 940C1350 800 1380 690 1460 640C1375 660 1320 610 1300 520C1290 610 1230 660 1150 655C1225 700 1250 790 1230 885"/>
+  </g>
+
+  <!-- Frame lines -->
+  <g fill="none" stroke="#c9a96a" opacity="0.16">
+    <rect x="26" y="26" width="1548" height="948" stroke-width="1"/>
+    <rect x="38" y="38" width="1524" height="924" stroke-width="1" stroke-dasharray="2 9"/>
+  </g>
+
+  <!-- Sparse ember points -->
+  <g fill="#c9a96a" opacity="0.3">
+    <circle cx="255" cy="235" r="1.6"/>
+    <circle cx="1288" cy="198" r="1.3"/>
+    <circle cx="1436" cy="742" r="1.7"/>
+    <circle cx="392" cy="792" r="1.2"/>
+    <circle cx="1130" cy="522" r="1.1"/>
+    <circle cx="620" cy="330" r="1"/>
+  </g>
+</svg>

@@ -1,0 +1,90 @@
+---
+import "../styles/base.css";
+import "../styles/original.css";
+import "../styles/game.css";
+import "../styles/terminal.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Morpheus — Workspace",
+  description = "A local-first personal workspace for pinned browser tools, recent work, notes, and to-dos. Everything stays in your browser.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-skin="original" data-theme="paper">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      try {
+        var raw = localStorage.getItem("morpheus.workspace.v1");
+        var saved = raw ? JSON.parse(raw) : null;
+        var skins = ["original", "game", "terminal"];
+        var skin = saved && skins.indexOf(saved.skin) !== -1 ? saved.skin : "original";
+        var theme = saved && saved.theme === "night" ? "night" : "paper";
+        var terminalThemes = ["morpheus", "dark-plus", "light-plus", "solarized-dark", "monokai"];
+        var terminalTheme = saved && terminalThemes.indexOf(saved.terminalTheme) !== -1
+          ? saved.terminalTheme
+          : "morpheus";
+        document.documentElement.dataset.skin = skin;
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.termTheme = terminalTheme;
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#app">Skip to workspace</a>
+
+    <div id="app" tabindex="-1">
+      <div class="boot" aria-live="polite">
+        <span class="boot__rule" aria-hidden="true"></span>
+        <p class="boot__brand">MORPHEUS</p>
+        <p class="boot__line">Opening local workspace…</p>
+        <span class="boot__rule" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <dialog id="dialog" class="dialog">
+      <form id="dialog-form" class="dialog__form" novalidate>
+        <header class="dialog__head">
+          <div class="dialog__heading">
+            <p class="dialog__eyebrow" id="dialog-eyebrow"></p>
+            <h2 class="dialog__title" id="dialog-title"></h2>
+          </div>
+          <button class="dialog__close" id="dialog-close" type="button" aria-label="Close dialog">
+            <span aria-hidden="true">×</span>
+          </button>
+        </header>
+        <div class="dialog__body" id="dialog-body"></div>
+        <p class="dialog__error" id="dialog-error" role="alert"></p>
+        <footer class="dialog__actions">
+          <button class="dialog__button dialog__button--ghost" id="dialog-cancel" type="button">Cancel</button>
+          <button class="dialog__button dialog__button--primary" id="dialog-submit" type="submit">Save</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <noscript>
+      <div class="noscript">
+        <h1>Morpheus Workspace needs JavaScript</h1>
+        <p>Your workspace is kept in this browser, so it can only be opened with JavaScript enabled.</p>
+      </div>
+    </noscript>
+
+    <script>
+      import "../scripts/app.js";
+    </script>
+  </body>
+</html>
