@@ -11,6 +11,7 @@ import {
   button,
   el,
   formatDate,
+  homeLink,
   hostname,
   shortExcerpt,
   timeAgo,
@@ -478,6 +479,7 @@ export function renderGame(root, { state, ui, render }) {
     el(
       "div",
       { class: "game-top__right" },
+      homeLink("game-skins__option"),
       el(
         "div",
         { class: "game-clock", "aria-label": "Local date and time" },

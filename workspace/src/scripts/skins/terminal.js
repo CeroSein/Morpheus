@@ -12,6 +12,7 @@ import {
   button,
   el,
   formatDate,
+  homeLink,
   hostname,
   shortExcerpt,
   slugify,
@@ -534,6 +535,7 @@ export function renderTerminal(root, { state, ui, render }) {
     el(
       "div",
       { class: "term-titlebar__left" },
+      homeLink("term-bar-button"),
       el(
         "span",
         { class: "term-dots", "aria-hidden": "true" },

@@ -45,6 +45,10 @@ export function append(parent, children) {
   return parent;
 }
 
+export function homeLink(className) {
+  return el("a", { class: className, href: "https://morpheus-cero.pages.dev/" }, "Morpheus Home");
+}
+
 export function button(label, props = {}, onClick) {
   const node = el(
     "button",

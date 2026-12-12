@@ -11,6 +11,7 @@ import {
   button,
   el,
   formatDate,
+  homeLink,
   hostname,
   shortExcerpt,
   timeAgo,
@@ -185,6 +186,7 @@ export function renderOriginal(root, { state, ui }) {
     button("Terminal", { class: "orig-skinbar__link", "data-focus-key": "skin-terminal" }, () =>
       actions.switchSkin("terminal"),
     ),
+    homeLink("orig-skinbar__link"),
     el("span", { class: "orig-skinbar__date", text: todayLine() }),
   );
 
