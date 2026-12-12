@@ -1,9 +1,4 @@
-/**
- * Local-first workspace store.
- *
- * Everything lives in one localStorage record. The workspace is intentionally
- * not synced: clearing site data clears the workspace.
- */
+import { openContentDatabase, readContent, copyLegacyContent, editContent } from "./content-db.js";
 
 export const STORAGE_KEY = "morpheus.workspace.v1";
 export const SKINS = ["original", "game", "terminal"];
@@ -39,7 +34,7 @@ export const TERMINAL_THEME_INFO = {
   monokai: { label: "Monokai", family: "Classic", bg: "#272822", accent: "#a6e22e" },
 };
 
-const VERSION = 1;
+const VERSION = 2;
 const MAX_PINS = 120;
 const MAX_NOTES = 240;
 const MAX_TASKS = 400;
@@ -189,17 +184,45 @@ function normalize(raw) {
   };
 }
 
-function readStorage() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return defaultState();
-    return normalize(JSON.parse(raw));
-  } catch {
-    return defaultState();
-  }
+let state = defaultState();
+let db;
+let channel;
+let readSequence = 0;
+
+function metadata(record) {
+  const { notes, wallpaper, ...smallFields } = record;
+  return smallFields;
 }
 
-let state = readStorage();
+function readMetadata() {
+  return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+}
+
+export async function initializeStorage() {
+  db = await openContentDatabase();
+  // Two tabs can open the new release together. Only the first imports the old record.
+  await navigator.locks.request(STORAGE_KEY, async () => {
+    const saved = readMetadata();
+    if (saved.version === VERSION) return;
+    const legacy = normalize(saved);
+    if (!Object.keys(saved).length) {
+      const existing = await readContent(db);
+      if (Array.isArray(existing.notes) && typeof existing.wallpaper === "string") {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(metadata(legacy)));
+        return;
+      }
+    }
+    await copyLegacyContent(db, legacy.notes, legacy.wallpaper);
+    const copy = await readContent(db);
+    if (JSON.stringify(copy.notes) !== JSON.stringify(legacy.notes) || copy.wallpaper !== legacy.wallpaper) {
+      throw new Error("Could not verify the workspace copy.");
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(metadata(legacy)));
+  });
+  channel = new BroadcastChannel(STORAGE_KEY);
+  channel.onmessage = () => reloadFromStorage().catch(console.error);
+  await reloadFromStorage();
+}
 
 function emit() {
   for (const listener of listeners) {
@@ -212,9 +235,9 @@ function emit() {
 }
 
 function commit(next) {
-  const clean = normalize(next);
+  const clean = { ...normalize(next), notes: state.notes, wallpaper: state.wallpaper };
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(metadata(clean)));
   } catch {
     return {
       ok: false,
@@ -228,7 +251,7 @@ function commit(next) {
 }
 
 function update(mutator) {
-  const draft = JSON.parse(JSON.stringify(state));
+  const draft = normalize(readMetadata());
   mutator(draft);
   return commit(draft);
 }
@@ -242,9 +265,27 @@ export function subscribe(listener) {
   return () => listeners.delete(listener);
 }
 
-export function reloadFromStorage() {
-  state = readStorage();
+export async function reloadFromStorage() {
+  if (!db) return;
+  const sequence = ++readSequence;
+  const content = await readContent(db);
+  if (sequence !== readSequence) return;
+  if (!Array.isArray(content.notes) || typeof content.wallpaper !== "string") {
+    throw new Error("Workspace content is unavailable. Reload to retry.");
+  }
+  state = { ...normalize(readMetadata()), ...content };
   emit();
+}
+
+async function changeContent(key, edit) {
+  try {
+    await editContent(db, key, edit);
+    channel.postMessage(key);
+    await reloadFromStorage();
+    return { ok: true };
+  } catch {
+    return { ok: false, error: "Could not save workspace content. Check browser storage and try again." };
+  }
 }
 
 /* ── Workspace ─────────────────────────────────────────────── */
@@ -287,9 +328,7 @@ export function setWallpaper(dataUrl) {
   if (dataUrl && dataUrl.length > MAX_WALLPAPER_LENGTH) {
     return { ok: false, error: "That wallpaper is too large for this browser's storage." };
   }
-  return update((draft) => {
-    draft.wallpaper = dataUrl || "";
-  });
+  return changeContent("wallpaper", () => dataUrl || "");
 }
 
 /* ── Pins ──────────────────────────────────────────────────── */
@@ -356,27 +395,19 @@ export function saveNote({ id, title, body }) {
   const cleanTitle = text(title, 100);
   if (!cleanTitle) return { ok: false, error: "Give this note a title." };
   const cleanBody = text(body, 12_000);
-  return update((draft) => {
-    const existing = id ? draft.notes.find((note) => note.id === id) : null;
+  return changeContent("notes", (notes) => {
+    const existing = id && notes.find((note) => note.id === id);
     if (existing) {
-      existing.title = cleanTitle;
-      existing.body = cleanBody;
-      existing.time = Date.now();
-      return;
+      Object.assign(existing, { title: cleanTitle, body: cleanBody, time: Date.now() });
+    } else {
+      notes.unshift({ id: id || makeId(), title: cleanTitle, body: cleanBody, time: Date.now() });
     }
-    draft.notes.unshift({
-      id: id || makeId(),
-      title: cleanTitle,
-      body: cleanBody,
-      time: Date.now(),
-    });
+    return notes;
   });
 }
 
 export function removeNote(id) {
-  return update((draft) => {
-    draft.notes = draft.notes.filter((note) => note.id !== id);
-  });
+  return changeContent("notes", (notes) => notes.filter((note) => note.id !== id));
 }
 
 /* ── Tasks ─────────────────────────────────────────────────── */

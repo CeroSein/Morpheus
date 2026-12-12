@@ -1,6 +1,6 @@
 /** Workspace boot: pick a skin, render it, and keep local state in sync. */
 
-import { STORAGE_KEY, getState, reloadFromStorage, subscribe } from "./store.js";
+import { STORAGE_KEY, initializeStorage, getState, reloadFromStorage, subscribe } from "./store.js";
 import { renderGame } from "./skins/game.js";
 import { renderOriginal } from "./skins/original.js";
 import { renderTerminal } from "./skins/terminal.js";
@@ -92,14 +92,25 @@ function render() {
   }
 }
 
-subscribe(render);
+async function start() {
+  try {
+    await initializeStorage();
+  } catch (error) {
+    console.error("Workspace storage unavailable.", error);
+    app.querySelector(".boot__line").textContent =
+      "Could not open workspace storage. Allow site storage, then reload to retry.";
+    return;
+  }
+  subscribe(render);
+  const refresh = () => reloadFromStorage().catch(console.error);
+  window.addEventListener("storage", (event) => {
+    if (event.key === STORAGE_KEY || event.key === null) refresh();
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) refresh();
+  });
+  lastSkin = getState().skin;
+  render();
+}
 
-window.addEventListener("storage", (event) => {
-  if (event.key === STORAGE_KEY || event.key === null) reloadFromStorage();
-});
-
-window.addEventListener("pageshow", (event) => {
-  if (event.persisted) render();
-});
-
-render();
+start();

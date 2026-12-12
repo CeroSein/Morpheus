@@ -11,7 +11,7 @@ and the same actions:
 | **Terminal** | An IDE-like workspace: file tree, tabs, editor pane, a working local shell, and five color themes. |
 
 The brand name is **Morpheus**. Nothing is uploaded: there is no account, hosted
-storage, analytics, or sync. A workspace lives in one `localStorage` record and
+storage, analytics, or sync. A workspace uses local storage and IndexedDB on this device and
 disappears when site data is cleared.
 
 ## Requirements
@@ -129,18 +129,16 @@ clear                               clear the terminal output
 
 ## Storage schema
 
-One key: `morpheus.workspace.v1`
+Local storage key: `morpheus.workspace.v1`. On first load, existing notes and wallpaper are copied into the `content` store of the `morpheus.workspace` IndexedDB database. The app reads back both records before removing those fields from local storage.
 
 ```json
 {
-  "version": 1,
+  "version": 2,
   "name": "My workspace",
   "skin": "original",
   "theme": "paper",
   "terminalTheme": "morpheus",
-  "wallpaper": "",
   "pins": [{ "id": "", "title": "", "url": "", "time": 0 }],
-  "notes": [{ "id": "", "title": "", "body": "", "time": 0 }],
   "tasks": [{ "id": "", "title": "", "done": false, "time": 0 }],
   "visits": [{ "id": "", "pinId": "", "title": "", "url": "", "time": 0 }]
 }

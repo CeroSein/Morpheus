@@ -1,0 +1,22 @@
+# Open Jellykit in Morpheus
+
+Morpheus independently packages the tools and user interface created by the Open Jellykit contributors. This review covers the [upstream snapshot 24202e2](https://github.com/OpenJellyKit/openjellykit/tree/24202e246a3bf329010ad590ae30c0d413a8446b). The original [MIT license](LICENSE) permits hosting, modifying and redistributing the upstream code, including its interface. Keep the original copyright and permission notice in copies and substantial portions. The upstream name in the credits identifies the authors. Use Morpheus’s own identity for the redesigned service.
+
+## What the release carries
+
+The published `/licenses/` page links the original [copyright notice](public/upstream-license.txt), generated package notices, engine build records, and a file checksum manifest. The upstream [engine inventory](third-party/engines.json) lists versions, source repositories, build instructions and component licenses. The [bundled component inventory](third-party/bundled.json) covers copies embedded in framework assets. Keep these records and their original license texts when changing layouts.
+
+| Files or feature | Terms and action |
+| --- | --- |
+| PDF rendering and conversion | pdf.js and qpdf carry Apache-2.0 terms. The compiled distributions include additional libraries and assets with their own notices. Preserve PDFium/Foxit fonts, Adobe CMaps, the colour profile and decoder notices. The four Liberation Sans 1.07.4 fallback fonts use GPL-2.0 with the Liberation font exception. Keep the original font files, exception and notices. |
+| OCR | Tesseract.js, its compiled core and English language data ship separately. Tesseract.js uses Apache-2.0. The English data package declares MIT and ships a separate Apache-2.0 tessdata notice. Preserve both alongside the model, its source record, and the linked image-library notices. |
+| Audio and HEIC | LAME 3.100 is LGPL-2.0-or-later, conveyed by this build under LGPL-3.0. The HEIF/HEVC decoder includes LGPL components, including libheif and libde265. Keep the unmodified, replaceable engine files separate from the site’s JS. Retain GPL/LGPL texts and the exact source/build links beside them. Upstream relies on those external source locations staying available. Recheck availability for release or provide matching sources if they disappear. Modified builds require a fresh corresponding-source review. |
+| Typography and UI icons | Geist Sans and Mono are by Vercel with basement.studio, under OFL-1.1. Lucide uses ISC, with MIT notices for its Feather-derived icons. Keep both sets of icon notices. If modifying font binaries, check the font naming and redistribution terms. |
+| Spreadsheet tools and data packages | The vendored SheetJS 0.20.3 tarball is Apache-2.0. Preserve its notices. Other data packages retain their own terms, including attribution for the CC-BY-4.0 caniuse-lite data. |
+| Site marks and samples | The upstream SVG mark, generated PNG icons and social image identify the upstream preview. Use Morpheus artwork and operator details when rebranding. Reviewed examples include a canvas-drawn landscape, browser-generated video clips, synthesized audio and a small inline SVG. The code for these examples ships with the upstream MIT project. Review separately any new photos, logos, fonts, music or datasets introduced by a skin. |
+
+## How to repeat the checks
+
+Run `pnpm licenses:check` against the installed lockfile versions. The reviewed report contains 318 package records and five engine groups. A pass describes the recorded dependency tree; it does not establish ownership of independently added artwork. Keep `scripts/copy-vendor.mjs` and the production build’s separate-file check enabled. Generate package notices and `public/vendor/` from the source records on every build. Publish `out/`, including its licenses page, notices, vendor source records and the upstream MIT text.
+
+The dependency gate passed for 318 package records. All 106 upstream license and vendor tests passed. All 98 engine-source, build-file and license-text addresses checked by the upstream link checker resolved at review time. The release review checked all 55 pinned third-party license texts and all 270 engine manifest entries against their SHA-256 records. See [upstream dependency policy](docs/DEPENDENCIES.md) for the exact exceptions and the boundary between browser assets and native build tools.

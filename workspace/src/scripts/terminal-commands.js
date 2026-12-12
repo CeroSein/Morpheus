@@ -126,7 +126,7 @@ function parsePinArgument(argument) {
  * Store mutations render the app on their own; the renderer redraws once more
  * so the command output is visible in the new terminal session.
  */
-export function executeCommand(raw, { state, ui }) {
+export async function executeCommand(raw, { state, ui }) {
   const command = raw.trim().split(/\s+/)[0].toLowerCase();
   const argument = raw.trim().slice(command.length).trim();
 
@@ -230,7 +230,7 @@ export function executeCommand(raw, { state, ui }) {
       const separator = argument.indexOf("|");
       const title = (separator === -1 ? argument : argument.slice(0, separator)).trim();
       const body = separator === -1 ? "" : argument.slice(separator + 1).trim();
-      const result = saveNote({ title, body });
+      const result = await saveNote({ title, body });
       if (!result.ok) return { lines: [line(result.error, "error")], error: true };
       return { lines: [line(`Saved note “${title}”.`, "success")] };
     }

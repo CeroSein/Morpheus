@@ -156,8 +156,8 @@ export function noteDialog(note = null) {
         rows: 8,
       },
     ],
-    onSubmit: ({ title, body }) => {
-      const result = saveNote({ id: note?.id, title, body });
+    onSubmit: async ({ title, body }) => {
+      const result = await saveNote({ id: note?.id, title, body });
       if (result.ok) toast(note ? "Note saved." : "Note added.");
       return result;
     },
@@ -170,8 +170,8 @@ export function deleteNoteDialog(note) {
     eyebrow: "Notes",
     message: `“${note.title}” will be removed from this browser. This cannot be undone.`,
     confirmLabel: "Delete note",
-    onConfirm: () => {
-      const result = removeNote(note.id);
+    onConfirm: async () => {
+      const result = await removeNote(note.id);
       if (result.ok) toast("Note deleted.");
       return result;
     },
@@ -275,7 +275,7 @@ export function appearanceDialog() {
       }
 
       if (nextWallpaper !== undefined) {
-        const wallpaperResult = setWallpaper(nextWallpaper);
+        const wallpaperResult = await setWallpaper(nextWallpaper);
         if (!wallpaperResult.ok) return wallpaperResult;
       }
       const themeResult = setTheme(theme);

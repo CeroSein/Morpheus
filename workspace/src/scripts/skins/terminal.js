@@ -824,7 +824,7 @@ export function renderTerminal(root, { state, ui, render }) {
 
   let historyIndex = ui.terminalHistory.length;
 
-  promptForm.addEventListener("submit", (event) => {
+  promptForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const value = commandInput.value.trim();
     if (!value) return;
@@ -834,7 +834,7 @@ export function renderTerminal(root, { state, ui, render }) {
       if (ui.terminalHistory.length > 60) ui.terminalHistory.shift();
     }
     ui.terminalLog.push({ type: "input", text: value });
-    const result = executeCommand(value, { state, ui });
+    const result = await executeCommand(value, { state, ui });
 
     if (result.clear) ui.terminalLog = [];
     if (result.lines?.length) {
