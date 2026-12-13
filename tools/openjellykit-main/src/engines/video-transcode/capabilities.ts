@@ -216,7 +216,7 @@ async function videoEncoder(
     bitrate,
     ...(codec.startsWith('avc1') ? { avc: { format: 'avc' as const } } : {}),
   };
-  for (const hardware of [true, false]) {
+  for (const hardware of [false, true]) {
     const config: VideoEncoderConfig = {
       ...base,
       hardwareAcceleration: hardware ? 'prefer-hardware' : 'no-preference',
@@ -287,40 +287,25 @@ export async function probeCapabilities(
       }),
     );
   }
-  for (const profile of AVC_PROFILES) {
-    const found = await videoEncoder(
-      avcCodecString(profile, size.width, size.height, size.frameRate, bitrate),
-      size.width,
-      size.height,
-      size.frameRate,
-      bitrate,
-      deadline,
-      failedTest,
-    );
-    if (found) {
-      caps.encodeVideo.avc = found;
-      break;
+  // Give each output a chance to finish before the deadline, even if another encoder stalls.
+  const probe = (codec: string) =>
+    videoEncoder(codec, size.width, size.height, size.frameRate, bitrate, deadline, failedTest);
+  async function probeAvc() {
+    for (const profile of AVC_PROFILES) {
+      const found = await probe(
+        avcCodecString(profile, size.width, size.height, size.frameRate, bitrate),
+      );
+      if (found) return found;
     }
+    return null;
   }
-  const vp9 = await videoEncoder(
-    vp9CodecString(size.width, size.height, bitrate),
-    size.width,
-    size.height,
-    size.frameRate,
-    bitrate,
-    deadline,
-    failedTest,
-  );
+  const [avc, vp9, vp8] = await Promise.all([
+    probeAvc(),
+    probe(vp9CodecString(size.width, size.height, bitrate)),
+    probe('vp8'),
+  ]);
+  if (avc) caps.encodeVideo.avc = avc;
   if (vp9) caps.encodeVideo.vp9 = vp9;
-  const vp8 = await videoEncoder(
-    'vp8',
-    size.width,
-    size.height,
-    size.frameRate,
-    bitrate,
-    deadline,
-    failedTest,
-  );
   if (vp8) caps.encodeVideo.vp8 = vp8;
 
   const audio = facts.audio;
