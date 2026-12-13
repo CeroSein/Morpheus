@@ -1,0 +1,46 @@
+{
+  "cartridges": [
+    {
+      "name": "Tubular Classics",
+      "file": "Tubular_Classics.syx",
+      "author": "openDAW",
+      "credit": "openDAW",
+      "license": "CC0",
+      "source": "https://github.com/andremichelle/openDAW/blob/main/packages/studio/adapters/scripts/tubular-classics.mts",
+      "voices": [
+        "Rhodes",
+        "Soft Rhds",
+        "Brite Rhds",
+        "Tubular",
+        "Glass Bell",
+        "Celesta",
+        "Marimba",
+        "Vibes",
+        "Steel Drum",
+        "Slap Bass",
+        "Solid Bass",
+        "Synth Bass",
+        "Fretless",
+        "Brass Sect",
+        "Strings",
+        "Analog Pad",
+        "Choir",
+        "Flute",
+        "Harmonica",
+        "Clav",
+        "Harpsichrd",
+        "Drawbars",
+        "Pipe Organ",
+        "Harp",
+        "Nylon Gtr",
+        "Square Ld",
+        "Bright Ld",
+        "FM Lead",
+        "Bell Pad",
+        "Bass Drum",
+        "Snare",
+        "Timpani"
+      ]
+    }
+  ]
+}

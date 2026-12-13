@@ -1,0 +1,2 @@
+html, body, #board { margin: 0; height: 100%; }
+#notice { position: fixed; bottom: 4rem; left: 1rem; right: 1rem; width: fit-content; max-width: calc(100% - 4rem); z-index: 20; padding: .75rem; background: #fff6cf; color: #211e18; border: 1px solid currentColor; font: 14px system-ui; }

@@ -1,0 +1,28 @@
+{
+  "name": "@opendaw/studio-matchering",
+  "version": "0.0.9",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./device-url": "./src/device-url.ts"
+  },
+  "scripts": {
+    "build": "sh ./build-wasm.sh",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint \"**/*.ts\"",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@opendaw/lib-dsp": "^0.0.103",
+    "@opendaw/lib-runtime": "^0.0.91",
+    "@opendaw/lib-std": "^0.0.90"
+  },
+  "devDependencies": {
+    "@opendaw/eslint-config": "^0.0.28",
+    "@opendaw/studio-adapters": "^0.5.1",
+    "@opendaw/studio-boxes": "^0.0.126",
+    "@opendaw/typescript-config": "^0.0.32",
+    "vitest": "^3.1.3"
+  }
+}

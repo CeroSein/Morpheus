@@ -1,0 +1,62 @@
+{
+  "name": "@opendaw/studio-sdk",
+  "version": "0.0.192",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "description": "One-line installer for the complete OpenDAW Studio tool-chain",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/andremichelle/opendaw"
+  },
+  "keywords": [
+    "opendaw",
+    "audio-dev",
+    "daw-sdk",
+    "web-audio",
+    "music-apps",
+    "typescript",
+    "synth",
+    "fx"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/**/*",
+    "README.md"
+  ],
+  "scripts": {
+    "sync-version": "node scripts/sync-version.js",
+    "build": "npm run sync-version && tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@opendaw/typescript-config": "^0.0.32"
+  },
+  "dependencies": {
+    "@opendaw/lib-box": "^0.0.107",
+    "@opendaw/lib-dawproject": "^0.0.88",
+    "@opendaw/lib-dom": "^0.0.97",
+    "@opendaw/lib-dsp": "^0.0.103",
+    "@opendaw/lib-fusion": "^0.0.117",
+    "@opendaw/lib-jsx": "^0.0.99",
+    "@opendaw/lib-midi": "^0.0.84",
+    "@opendaw/lib-runtime": "^0.0.91",
+    "@opendaw/lib-std": "^0.0.90",
+    "@opendaw/lib-xml": "^0.0.76",
+    "@opendaw/studio-adapters": "^0.5.1",
+    "@opendaw/studio-boxes": "^0.0.126",
+    "@opendaw/studio-core": "^0.4.1",
+    "@opendaw/studio-core-wasm": "^0.2.1",
+    "@opendaw/studio-enums": "^0.1.16"
+  },
+  "gitHead": "8350421e29d38c9f31e88def06e1f2e6d174acff"
+}

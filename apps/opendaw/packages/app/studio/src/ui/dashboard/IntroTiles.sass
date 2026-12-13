@@ -1,0 +1,44 @@
+@use "tokens" as *
+
+component
+  display: flex
+  flex-direction: column
+  margin-top: 1em
+  row-gap: 1.5em
+
+  > .tiles
+    display: grid
+    grid-template-columns: repeat(5, minmax($col-min, 1fr))
+    column-gap: $col-gap
+
+  .tile
+    display: flex
+    flex-direction: column
+    row-gap: 0.3em
+    color: var(--color-dark)
+    cursor: pointer
+
+    &:hover .tile-title
+      color: white
+
+    > .tile-head
+      display: flex
+      align-items: center
+      column-gap: 0.4em
+
+      > svg
+        width: 12px
+        height: 12px
+        min-width: 12px
+        min-height: 12px
+        color: var(--color-blue)
+
+      > .tile-title
+        color: var(--color-gray)
+        font-size: $fs-m
+        font-weight: 500
+
+    > .tile-text
+      font-size: $fs-m
+      line-height: 1.5
+      color: var(--color-shadow)

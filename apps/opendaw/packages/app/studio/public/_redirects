@@ -1,0 +1,3 @@
+/manuals https://opendaw.studio/manuals 302
+/manuals/* https://opendaw.studio/manuals/:splat 302
+/docs/* https://opendaw.studio/docs/:splat 302

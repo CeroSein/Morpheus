@@ -1,0 +1,29 @@
+@use "@/colors"
+@use "@/mixins"
+@use "./Slot"
+
+component
+  @include Slot.Component
+
+  > div.buttons
+    display: flex
+    place-items: center
+    place-content: center
+    column-gap: 0.5em
+    color: rgba(white, 0.4)
+    transition: color 60ms linear
+
+    &.playing
+      color: var(--color-red)
+
+    > div
+      display: flex
+      cursor: pointer
+
+    &:not(.playing) > div:hover
+      color: rgba(white, 0.8)
+
+  > footer
+    display: flex
+    align-items: center
+    column-gap: 0.125em

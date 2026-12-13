@@ -1,0 +1,44 @@
+@use "@/colors"
+
+component
+  display: flex
+  flex-direction: column
+  width: 64px
+  row-gap: 1px
+  border-radius: 0.25em
+  position: relative
+  padding: 1px
+
+  &.enabled, &.mastering
+    background-color: colors.$MIXER-SECTION-BACKGROUND
+    box-shadow: colors.$MIXER-SECTION-SHADOW
+
+  > button.add
+    order: 1
+    margin-top: auto
+    flex: 0 0 14px
+    border-radius: calc(0.25em - 1px)
+    color: colors.$MIXER-ADD-COLOR
+    background-color: colors.$MIXER-ADD-BACKGROUND
+
+    > svg
+      font-size: 10px
+
+    &:hover, &.active
+      color: var(--color-cream)
+      background-color: colors.$MIXER-ADD-BACKGROUND-HOVER
+
+  &.mastering
+    padding: 0
+    align-content: start
+    font-size: 0.5em
+
+    > [data-class="checkbox"] > label
+      width: 100%
+      height: 2em
+
+    &.mastered > [data-class="checkbox"] > input:not(:checked) + label
+      color: var(--color-blue)
+
+    &.bypassed > [data-class="checkbox"] > input:not(:checked) + label
+      text-decoration: line-through
