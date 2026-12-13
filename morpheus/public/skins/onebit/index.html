@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Morpheus — The one-bit desk</title>
+    <meta
+      name="description"
+      content="Morpheus is a local-first catalog of everyday browser tools. Search by the task, not the software. No account, no upload, no install."
+    />
+    <link rel="stylesheet" href="assets/fonts.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Crect x='1' y='1' width='30' height='30' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M7 24V8h4v4h2v-4h2v4h2V8h4v16h-4v-8h-2v4h-2v-4h-2v8z' fill='%23000'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the desk</a>
+
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-monitor" viewBox="0 0 32 32">
+        <rect x="2.5" y="4.5" width="27" height="18" />
+        <path d="M7 9.5h18v8H7zM12 28h8M16 22.5V28M8 25.5h16" />
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 32 32">
+        <path d="M3 8.5h10l3.2 3.2H29v15.8H3z" />
+        <path d="M3 12h26" />
+      </symbol>
+      <symbol id="i-doc" viewBox="0 0 32 32">
+        <path d="M7 3h12l6 6v20H7z" />
+        <path d="M19 3v7h6M11 15h10M11 20h10M11 25h6" />
+      </symbol>
+      <symbol id="i-note" viewBox="0 0 32 32">
+        <rect x="4.5" y="3.5" width="23" height="25" />
+        <path d="M10 9h12M10 15h12M10 21h8" />
+      </symbol>
+      <symbol id="i-help" viewBox="0 0 32 32">
+        <path d="M10 11.5a6 6 0 1 1 8.6 5.4c-1.8.9-2.6 2-2.6 4.1" />
+        <path d="M16 25.5h.01" />
+      </symbol>
+      <symbol id="i-skins" viewBox="0 0 32 32">
+        <rect x="3.5" y="8.5" width="18" height="15" />
+        <path d="M3.5 12.5h18M9.5 5.5h19v15h-4" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 32 32">
+        <path d="M3 16h24M19 8l8 8-8 8" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 32 32">
+        <path d="m5 17 7 7L27 8" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 32 32">
+        <rect x="7.5" y="14.5" width="17" height="13" />
+        <path d="M11 14.5V10a5 5 0 0 1 10 0v4.5M16 19v5" />
+      </symbol>
+      <symbol id="i-disk" viewBox="0 0 32 32">
+        <path d="M4 4h20l4 4v20H4z" />
+        <path d="M9 4v8h12V4M9 20h14v8H9z" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 32 32">
+        <path d="M16 3 27 7v8c0 7-5 11.5-11 14C10 26.5 5 22 5 15V7z" />
+        <path d="m11 15 3.5 3.5L22 12" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 32 32">
+        <circle cx="14" cy="14" r="9" />
+        <path d="m20.5 20.5 8 8" />
+      </symbol>
+      <symbol id="i-grid" viewBox="0 0 32 32">
+        <path d="M4 4h10v10H4zM18 4h10v10H18zM4 18h10v10H4zM18 18h10v10H18z" />
+      </symbol>
+    </svg>
+
+    <header class="menubar">
+      <a class="menubar__brand" href="#top" aria-label="Morpheus home">
+        <svg class="menubar__mark" viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            d="M1 15V1h3v5h1v-3h2v3h2V3h2v3h1V1h3v14h-3V8h-1v3H9V8H8v3H6V8H5v7z"
+            fill="currentColor"
+          />
+        </svg>
+        <span>Morpheus</span>
+      </a>
+
+      <nav class="menubar__nav" aria-label="Desktop menu">
+        <a href="#top">Desk</a>
+        <a href="#desks">Index</a>
+        <a href="#promise">Promise</a>
+        <a href="#build">Build</a>
+        <a href="#help">Help</a>
+      </nav>
+
+      <div class="menubar__right">
+        <span class="menubar__count">24 desks <i aria-hidden="true">·</i> 0 tools</span>
+        <a class="menubar__skins" href="../index.html">Skins</a>
+        <time class="menubar__clock" data-clock>09:41 AM</time>
+      </div>
+    </header>
+
+    <div class="desktop">
+      <aside class="dock" aria-label="Desktop shortcuts">
+        <a class="dock__item" href="#top">
+          <span class="dock__icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor" /></svg></span>
+          <span class="dock__label">Morpheus</span>
+        </a>
+        <a class="dock__item" href="#desks">
+          <span class="dock__icon"><svg class="icon" aria-hidden="true"><use href="#i-folder" /></svg></span>
+          <span class="dock__label">Catalog</span>
+        </a>
+        <a class="dock__item" href="#promise">
+          <span class="dock__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg></span>
+          <span class="dock__label">Promise</span>
+        </a>
+        <a class="dock__item" href="#build">
+          <span class="dock__icon"><svg class="icon" aria-hidden="true"><use href="#i-note" /></svg></span>
+          <span class="dock__label">Build log</span>
+        </a>
+        <a class="dock__item" href="#help">
+          <span class="dock__icon"><svg class="icon" aria-hidden="true"><use href="#i-help" /></svg></span>
+          <span class="dock__label">Help</span>
+        </a>
+        <a class="dock__item" href="../index.html">
+          <span class="dock__icon"><svg class="icon" aria-hidden="true"><use href="#i-skins" /></svg></span>
+          <span class="dock__label">Skins</span>
+        </a>
+      </aside>
+
+      <main class="workspace" id="main">
+        <div class="workspace__main">
+          <section class="window window--hero" id="top" aria-labelledby="hero-title">
+            <div class="window__bar">
+              <span class="window__grip" aria-hidden="true"></span>
+              <p class="window__title" aria-hidden="true">Welcome.txt</p>
+              <span class="window__close" aria-hidden="true"></span>
+            </div>
+            <div class="hero">
+              <p class="hero__eyebrow">Morpheus 1.0 · the local-first desk</p>
+              <h1 class="hero__title" id="hero-title">OPEN A TOOL.<br />NOT AN ACCOUNT.</h1>
+              <p class="hero__lede">
+                A quiet catalog of capable browser tools for the essay, the slideshow, the photo, and the file that
+                has to be done by Friday. Search by the task, not the software.
+              </p>
+              <div class="hero__actions">
+                <a class="btn btn--primary" href="#desks">
+                  Open the catalog
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+                <a class="textbtn" href="#promise">Read the promise <span aria-hidden="true">↘</span></a>
+              </div>
+
+              <form class="find" role="search" data-search>
+                <label for="find-task">Find a task:</label>
+                <input
+                  id="find-task"
+                  type="search"
+                  name="q"
+                  placeholder="merge PDFs, crop a photo…"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button type="submit">
+                  Find
+                  <span aria-hidden="true">↵</span>
+                </button>
+              </form>
+              <p class="hero__hint">Press <kbd>/</kbd> to search. Press <kbd>Esc</kbd> to clear.</p>
+              <p class="hero__status" data-search-status role="status" aria-live="polite">
+                <span class="statusdot" aria-hidden="true"></span>
+                <span data-search-message>24 desks open. 0 tools published — first boot.</span>
+              </p>
+              <div class="quicktasks" aria-label="Try a task">
+                <span>Try</span>
+                <button type="button" data-task="merge PDFs">merge PDFs</button>
+                <button type="button" data-task="crop a photo">crop a photo</button>
+                <button type="button" data-task="trim a video">trim a video</button>
+                <button type="button" data-task="edit a docx">edit a docx</button>
+              </div>
+              <svg class="hero__cursor" viewBox="0 0 20 24" aria-hidden="true">
+                <path d="M1 1v18l5-5 3 6 3-1-3-6h7z" fill="#fff" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="window__status">
+              <span>1 item</span>
+              <span>2.1K</span>
+              <span class="window__status-end">Desk ready</span>
+            </div>
+          </section>
+
+          <section class="window" id="promise" aria-labelledby="promise-title">
+            <div class="window__bar">
+              <span class="window__grip" aria-hidden="true"></span>
+              <p class="window__title" aria-hidden="true">The promise.txt</p>
+              <span class="window__close" aria-hidden="true"></span>
+            </div>
+            <div class="promise">
+              <h2 class="window__heading" id="promise-title">Your file stays with you.</h2>
+              <p class="window__lede">
+                Morpheus is a front door, not a storage locker. The tools open on your machine, work on your machine,
+                and leave the result with you.
+              </p>
+              <ul class="promise__list">
+                <li>
+                  <span class="promise__icon"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg></span>
+                  <div>
+                    <h3>No account.</h3>
+                    <p>No password to remember, no inbox to feed. The catalog opens without asking who you are.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="promise__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg></span>
+                  <div>
+                    <h3>No upload by default.</h3>
+                    <p>Where a tool works locally, the file stays in your browser. If it needs the network, the listing says so.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="promise__icon"><svg class="icon" aria-hidden="true"><use href="#i-disk" /></svg></span>
+                  <div>
+                    <h3>Your download, not ours.</h3>
+                    <p>The result lands on your machine in a format you can keep, open, and send on.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="window__status">
+              <span>No relay</span>
+              <span>No middleman</span>
+              <span class="window__status-end">Local by default</span>
+            </div>
+          </section>
+
+          <section class="window" id="build" aria-labelledby="build-title">
+            <div class="window__bar">
+              <span class="window__grip" aria-hidden="true"></span>
+              <p class="window__title" aria-hidden="true">Build.log</p>
+              <span class="window__close" aria-hidden="true"></span>
+            </div>
+            <div class="build">
+              <h2 class="window__heading" id="build-title">Tested before listed.</h2>
+              <p class="window__lede">
+                Every tool opens with a real file, on the reference low-end laptop, before it gets a page. No score,
+                no sponsored shelf — just a file that came out the other side.
+              </p>
+              <ol class="log" aria-label="Build log">
+                <li><time>09:41:02</time><span>Desk booted. 24 departments mounted.</span></li>
+                <li><time>09:41:03</time><span>Reference laptop checked: Intel i5, 8 GB RAM.</span></li>
+                <li><time>09:41:07</time><span>Fast PDF enters the desk test: merge, split, fill.</span></li>
+                <li><time>09:41:12</time><span>Everyday utilities queued for a real scan.</span></li>
+                <li><time>09:41:18</time><span>0 tools published. The shelf is deliberately short.</span></li>
+              </ol>
+              <p class="build__note">
+                The catalog looks empty because it is. The first tools will arrive when they have earned the ink.
+              </p>
+              <a class="textbtn" href="#help">Why the catalog is empty <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="window__status">
+              <span>Ready</span>
+              <span>On press</span>
+              <span class="window__status-end">Live</span>
+            </div>
+          </section>
+        </div>
+
+        <div class="workspace__side">
+          <section class="window window--system" aria-labelledby="system-title">
+            <div class="window__bar">
+              <span class="window__grip" aria-hidden="true"></span>
+              <p class="window__title" aria-hidden="true">System</p>
+              <span class="window__close" aria-hidden="true"></span>
+            </div>
+            <div class="system">
+              <div class="system__clock">
+                <time data-clock>09:41 AM</time>
+                <span data-date>Thursday, December 10</span>
+              </div>
+              <dl class="system__list">
+                <div><dt>Desks</dt><dd>24</dd></div>
+                <div><dt>Published</dt><dd>0</dd></div>
+                <div><dt>Files</dt><dd>Local</dd></div>
+                <div><dt>Account</dt><dd>None</dd></div>
+                <div><dt>Network</dt><dd>Optional</dd></div>
+              </dl>
+              <div class="meter" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <p class="system__caption"><span>24 open</span><span>0 tools online</span></p>
+            </div>
+            <div class="window__status">
+              <span>Ready</span>
+              <span class="window__status-end">No account</span>
+            </div>
+          </section>
+
+          <section class="window window--folders" id="families" aria-labelledby="folders-title">
+            <div class="window__bar">
+              <span class="window__grip" aria-hidden="true"></span>
+              <p class="window__title" aria-hidden="true">Desks</p>
+              <span class="window__close" aria-hidden="true"></span>
+            </div>
+            <div class="folders__head">
+              <h2 class="visually-hidden" id="folders-title">Browse the desk families</h2>
+              <p>24 departments. Six shelves.</p>
+              <span>0 tools</span>
+            </div>
+            <div class="folders">
+              <button class="folder" type="button" data-family="docs" aria-pressed="false">
+                <span class="folder__icon"><svg class="icon" aria-hidden="true"><use href="#i-folder" /></svg></span>
+                <span class="folder__name">Documents</span>
+                <span class="folder__meta">4 desks</span>
+              </button>
+              <button class="folder" type="button" data-family="pictures" aria-pressed="false">
+                <span class="folder__icon"><svg class="icon" aria-hidden="true"><use href="#i-folder" /></svg></span>
+                <span class="folder__name">Pictures</span>
+                <span class="folder__meta">4 desks</span>
+              </button>
+              <button class="folder" type="button" data-family="sound" aria-pressed="false">
+                <span class="folder__icon"><svg class="icon" aria-hidden="true"><use href="#i-folder" /></svg></span>
+                <span class="folder__name">Sound</span>
+                <span class="folder__meta">2 desks</span>
+              </button>
+              <button class="folder" type="button" data-family="motion" aria-pressed="false">
+                <span class="folder__icon"><svg class="icon" aria-hidden="true"><use href="#i-folder" /></svg></span>
+                <span class="folder__name">Motion &amp; 3D</span>
+                <span class="folder__meta">5 desks</span>
+              </button>
+              <button class="folder" type="button" data-family="code" aria-pressed="false">
+                <span class="folder__icon"><svg class="icon" aria-hidden="true"><use href="#i-folder" /></svg></span>
+                <span class="folder__name">Code</span>
+                <span class="folder__meta">4 desks</span>
+              </button>
+              <button class="folder" type="button" data-family="plans" aria-pressed="false">
+                <span class="folder__icon"><svg class="icon" aria-hidden="true"><use href="#i-folder" /></svg></span>
+                <span class="folder__name">Plans</span>
+                <span class="folder__meta">5 desks</span>
+              </button>
+            </div>
+            <p class="folders__status" data-family-status>
+              Open a shelf to filter the index. Nothing to install.
+            </p>
+            <div class="window__status">
+              <span>24 items</span>
+              <span class="window__status-end">0 published</span>
+            </div>
+          </section>
+
+          <section class="window window--note" aria-labelledby="note-title">
+            <div class="window__bar">
+              <span class="window__grip" aria-hidden="true"></span>
+              <p class="window__title" aria-hidden="true">Quick note</p>
+              <span class="window__close" aria-hidden="true"></span>
+            </div>
+            <div class="note">
+              <h2 class="visually-hidden" id="note-title">A quick note from the desk</h2>
+              <p class="note__kicker">Good ideas start small.</p>
+              <p class="note__copy">
+                Keep the file on your machine.<br />
+                Let the browser do the work.<br />
+                Open a tool, not an account.
+              </p>
+              <hr />
+              <button class="btn btn--note" type="button" data-pin aria-pressed="false">Pin this note</button>
+              <p class="note__status" data-pin-status role="status" aria-live="polite">
+                Not saved. Notes live in this browser.
+              </p>
+            </div>
+            <div class="window__status">
+              <span>Local only</span>
+              <span class="window__status-end">No cookies</span>
+            </div>
+          </section>
+
+          <section class="window window--next" aria-labelledby="next-title">
+            <div class="window__bar">
+              <span class="window__grip" aria-hidden="true"></span>
+              <p class="window__title" aria-hidden="true">Up next</p>
+              <span class="window__close" aria-hidden="true"></span>
+            </div>
+            <div class="next">
+              <p class="next__issue">Issue 01</p>
+              <h2 class="next__title" id="next-title">The first tools are on press.</h2>
+              <p class="next__copy">
+                When a tool clears the desk test, it opens here with the file types it accepts, the hardware it needs,
+                and the person who made it.
+              </p>
+              <a class="textbtn" href="#build">What counts as ready? <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="window__status">
+              <span>On press</span>
+              <span class="window__status-end">Soon</span>
+            </div>
+          </section>
+        </div>
+
+        <section class="window window--index" id="desks" aria-labelledby="index-title">
+          <div class="window__bar">
+            <span class="window__grip" aria-hidden="true"></span>
+            <p class="window__title" aria-hidden="true">The index</p>
+            <span class="window__close" aria-hidden="true"></span>
+          </div>
+          <div class="index__bar">
+            <div>
+              <h2 class="window__heading window__heading--index" id="index-title">The dream desk index.</h2>
+              <p class="index__sub">24 departments. 0 tools published. Start with the work, not the software.</p>
+            </div>
+            <div class="index__tools">
+              <span data-filter-label>All desks</span>
+              <button type="button" class="btn btn--small" data-show-all>Show all</button>
+            </div>
+          </div>
+          <div class="index__grid" data-index>
+            <button class="file" type="button" data-name="Video editing" data-family="motion" data-tasks="trim a video cut a clip captions export">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">Video editing</span>
+              <span class="file__num">01</span>
+            </button>
+            <button class="file" type="button" data-name="Motion graphics" data-family="motion" data-tasks="animate a title motion titles overlays">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">Motion graphics</span>
+              <span class="file__num">02</span>
+            </button>
+            <button class="file" type="button" data-name="2D animation" data-family="motion" data-tasks="animate a drawing frame by frame cartoon">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">2D animation</span>
+              <span class="file__num">03</span>
+            </button>
+            <button class="file" type="button" data-name="3D modelling" data-family="motion" data-tasks="build a model 3d print object">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">3D modelling</span>
+              <span class="file__num">04</span>
+            </button>
+            <button class="file" type="button" data-name="Parametric CAD" data-family="motion" data-tasks="measure a part technical drawing cad">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">Parametric CAD</span>
+              <span class="file__num">05</span>
+            </button>
+            <button class="file" type="button" data-name="Image editing" data-family="pictures" data-tasks="crop a photo retouch an image resize">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">Image editing</span>
+              <span class="file__num">06</span>
+            </button>
+            <button class="file" type="button" data-name="PSD editing" data-family="pictures" data-tasks="open a psd layered image">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">PSD editing</span>
+              <span class="file__num">07</span>
+            </button>
+            <button class="file" type="button" data-name="Vector graphics" data-family="pictures" data-tasks="draw a logo svg vector">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">Vector graphics</span>
+              <span class="file__num">08</span>
+            </button>
+            <button class="file" type="button" data-name="Interface design" data-family="pictures" data-tasks="mock up an app screen ui design">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">Interface design</span>
+              <span class="file__num">09</span>
+            </button>
+            <button class="file" type="button" data-name="Audio editing" data-family="sound" data-tasks="tune a recording clean audio podcast">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">Audio editing</span>
+              <span class="file__num">10</span>
+            </button>
+            <button class="file" type="button" data-name="Music production" data-family="sound" data-tasks="make a beat record music">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">Music production</span>
+              <span class="file__num">11</span>
+            </button>
+            <button class="file" type="button" data-name="Document editing" data-family="docs" data-tasks="edit a docx write an essay outline an essay">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">Document editing</span>
+              <span class="file__num">12</span>
+            </button>
+            <button class="file" type="button" data-name="Spreadsheets" data-family="docs" data-tasks="open a csv sort a sheet budget">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">Spreadsheets</span>
+              <span class="file__num">13</span>
+            </button>
+            <button class="file" type="button" data-name="Presentations" data-family="docs" data-tasks="make a slide deck a lesson">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">Presentations</span>
+              <span class="file__num">14</span>
+            </button>
+            <button class="file" type="button" data-name="PDF workbench" data-family="docs" data-tasks="merge PDFs split a pdf fill a form scan">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">PDF workbench</span>
+              <span class="file__num">15</span>
+            </button>
+            <button class="file" type="button" data-name="Whiteboard" data-family="plans" data-tasks="sketch an idea brainstorm together">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">Whiteboard</span>
+              <span class="file__num">16</span>
+            </button>
+            <button class="file" type="button" data-name="Diagrams" data-family="plans" data-tasks="draw a diagram flowchart map">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">Diagrams</span>
+              <span class="file__num">17</span>
+            </button>
+            <button class="file" type="button" data-name="Mind mapping" data-family="plans" data-tasks="map an essay plan a project ideas">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">Mind mapping</span>
+              <span class="file__num">18</span>
+            </button>
+            <button class="file" type="button" data-name="File explorer" data-family="plans" data-tasks="organize a folder rename files archive">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">File explorer</span>
+              <span class="file__num">19</span>
+            </button>
+            <button class="file" type="button" data-name="Code projects" data-family="code" data-tasks="open a repo edit code run a project">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">Code projects</span>
+              <span class="file__num">20</span>
+            </button>
+            <button class="file" type="button" data-name="Live coding" data-family="code" data-tasks="try an idea sketch code in the browser">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">Live coding</span>
+              <span class="file__num">21</span>
+            </button>
+            <button class="file" type="button" data-name="Game development" data-family="code" data-tasks="make a game game jam sprite">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">Game development</span>
+              <span class="file__num">22</span>
+            </button>
+            <button class="file" type="button" data-name="Level design" data-family="code" data-tasks="build a level map a world">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">Level design</span>
+              <span class="file__num">23</span>
+            </button>
+            <button class="file" type="button" data-name="Everyday utilities" data-family="plans" data-tasks="convert a file clean a scan rename files">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span class="file__name">Everyday utilities</span>
+              <span class="file__num">24</span>
+            </button>
+          </div>
+          <div class="window__status">
+            <span data-index-status>24 desks open. 0 tools published.</span>
+            <span class="window__status-end">Disk: yours</span>
+          </div>
+        </section>
+
+        <section class="window window--help" id="help" aria-labelledby="help-title">
+          <div class="window__bar">
+            <span class="window__grip" aria-hidden="true"></span>
+            <p class="window__title" aria-hidden="true">Help</p>
+            <span class="window__close" aria-hidden="true"></span>
+          </div>
+          <div class="help">
+            <div class="help__head">
+              <h2 class="window__heading" id="help-title">Questions, answered.</h2>
+              <p class="window__lede">The fine print of a small desk. The longer version will sit on every tool page.</p>
+            </div>
+            <div class="help__grid">
+              <details>
+                <summary><span>Is Morpheus free?</span><span class="faq__mark" aria-hidden="true"></span></summary>
+                <p>The catalog is free to browse. The tools themselves will be open source where possible; some may offer optional paid hosting without locking the file away.</p>
+              </details>
+              <details>
+                <summary><span>Do I need an account?</span><span class="faq__mark" aria-hidden="true"></span></summary>
+                <p>No Morpheus account. Tools are chosen with the no-account rule in mind; any exception is printed on the listing before you open it.</p>
+              </details>
+              <details>
+                <summary><span>Where do my files go?</span><span class="faq__mark" aria-hidden="true"></span></summary>
+                <p>Nowhere by default. Tools are meant to run locally in your browser, and the result downloads to your machine. If a tool ever needs a server, its page will say so plainly.</p>
+              </details>
+              <details>
+                <summary><span>Why is the catalog empty?</span><span class="faq__mark" aria-hidden="true"></span></summary>
+                <p>Because each tool has to pass the desk test first: a real file, a real task, a low-end laptop, and a result you can keep. The first entries are being tested now.</p>
+              </details>
+              <details>
+                <summary><span>What is a subdomain?</span><span class="faq__mark" aria-hidden="true"></span></summary>
+                <p>Each tool gets its own address, like a small shop on the same street. It opens as a focused app only when you choose it, so the catalog stays a front door.</p>
+              </details>
+              <details>
+                <summary><span>Will it run on an old laptop?</span><span class="faq__mark" aria-hidden="true"></span></summary>
+                <p>The catalog is built to stay light. Every listing will state the browser, memory, and graphics it needs, so you can check before you open a heavy tool.</p>
+              </details>
+            </div>
+          </div>
+          <div class="window__status">
+            <span>6 items</span>
+            <span class="window__status-end">No upload</span>
+          </div>
+        </section>
+
+        <section class="window window--recent" aria-labelledby="recent-title">
+          <div class="window__bar">
+            <span class="window__grip" aria-hidden="true"></span>
+            <p class="window__title" aria-hidden="true">Recent desks</p>
+            <span class="window__close" aria-hidden="true"></span>
+          </div>
+          <div class="recent">
+            <h2 class="visually-hidden" id="recent-title">Recently on the desk</h2>
+            <div class="recent__file">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span><strong>PDF workbench</strong><small>In testing · today, 9:28 AM</small></span>
+            </div>
+            <div class="recent__file">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span><strong>Image editing</strong><small>In testing · today, 9:15 AM</small></span>
+            </div>
+            <div class="recent__file">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span><strong>Everyday utilities</strong><small>Waiting · yesterday</small></span>
+            </div>
+            <div class="recent__file">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span><strong>Presentations</strong><small>Waiting · yesterday</small></span>
+            </div>
+            <div class="recent__file">
+              <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
+              <span><strong>Personal workspace</strong><small>Later · after Issue 01</small></span>
+            </div>
+            <div class="recent__next">
+              <p>Next on the desk</p>
+              <strong>Issue 01</strong>
+              <span>The first tools are on press.</span>
+            </div>
+          </div>
+          <div class="window__status">
+            <span>5 items</span>
+            <span>0 published</span>
+            <span class="window__status-end">Disk: yours</span>
+          </div>
+        </section>
+
+        <footer class="window window--about" aria-labelledby="about-title">
+          <div class="window__bar">
+            <span class="window__grip" aria-hidden="true"></span>
+            <p class="window__title" aria-hidden="true">About Morpheus</p>
+            <span class="window__close" aria-hidden="true"></span>
+          </div>
+          <div class="about">
+            <div class="about__brand">
+              <p class="about__logo">MORPHEUS</p>
+              <h2 class="visually-hidden" id="about-title">About Morpheus</h2>
+              <p class="about__tag">The file stays with you.</p>
+              <p class="about__copy">
+                An independent catalog for the open web. No account, no upload, no install. Built for the low-end
+                laptop that still has work to do.
+              </p>
+            </div>
+            <div class="about__col">
+              <p class="about__title">The desk</p>
+              <a href="#desks">The index</a>
+              <a href="#promise">The promise</a>
+              <a href="#build">Build log</a>
+              <a href="#help">Questions</a>
+            </div>
+            <div class="about__col">
+              <p class="about__title">Other skins</p>
+              <a href="../../">Original</a>
+              <a href="../magazine/index.html">Magazine</a>
+              <span aria-current="page">Desktop · current</span>
+              <a href="../zine/index.html">Hand-drawn zine</a>
+              <a href="../index.html">All skins</a>
+            </div>
+            <div class="about__col">
+              <p class="about__title">Colophon</p>
+              <p>Version 1.0</p>
+              <p>One-bit, no tracking.</p>
+              <a href="#top">Back to the top ↑</a>
+            </div>
+          </div>
+          <div class="window__status">
+            <span>© 2026 Morpheus</span>
+            <span>MOR-2026-00</span>
+            <span class="window__status-end">Made for the open web</span>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
