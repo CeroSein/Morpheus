@@ -34,6 +34,7 @@ html[data-skin="game"] ::selection {
   position: relative;
   isolation: isolate;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
   width: 100%;
   min-height: 100vh;
@@ -42,6 +43,10 @@ html[data-skin="game"] ::selection {
   background:
     radial-gradient(circle at 64% 30%, var(--g-ambient), transparent 48%),
     var(--g-bg);
+}
+
+.game-shell > * {
+  min-width: 0;
 }
 
 .game-shell[data-section="pins"] {
@@ -288,7 +293,7 @@ html[data-skin="game"] ::selection {
   margin-top: 6px;
   color: var(--g-muted);
   font-family: var(--g-sans);
-  font-size: 8px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.2em;
   line-height: 1;
@@ -321,7 +326,7 @@ html[data-skin="game"] ::selection {
 .game-clock__date {
   color: var(--g-gold);
   font-family: var(--g-sans);
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.16em;
   line-height: 1;
@@ -334,7 +339,7 @@ html[data-skin="game"] ::selection {
   gap: 7px;
   color: rgba(201, 169, 106, 0.78);
   font-family: var(--g-sans);
-  font-size: 7.5px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -374,7 +379,7 @@ html[data-skin="game"] ::selection {
   padding: 7px 9px;
   color: var(--g-muted);
   font-family: var(--g-sans);
-  font-size: 8px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.1em;
   line-height: 1;
@@ -425,7 +430,7 @@ html[data-skin="game"] ::selection {
   padding-left: 12px;
   color: var(--g-gold);
   font-family: var(--g-sans);
-  font-size: 8px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.24em;
   line-height: 1;
@@ -434,7 +439,7 @@ html[data-skin="game"] ::selection {
 
 .game-menu__count {
   color: rgba(201, 169, 106, 0.55);
-  font-size: 7px;
+  font-size: 8.5px;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.16em;
 }
@@ -590,7 +595,7 @@ html[data-skin="game"] ::selection {
 .game-menu__sub {
   color: var(--g-muted);
   font-family: var(--g-sans);
-  font-size: 7.5px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.14em;
   line-height: 1;
@@ -604,7 +609,7 @@ html[data-skin="game"] ::selection {
 .game-menu__mark {
   justify-self: end;
   color: var(--g-gold);
-  font-size: 8px;
+  font-size: 9px;
   line-height: 1;
   opacity: 0;
   transition: opacity 130ms linear;
@@ -623,7 +628,7 @@ html[data-skin="game"] ::selection {
   padding-left: 12px;
   color: rgba(168, 150, 138, 0.72);
   font-family: var(--g-sans);
-  font-size: 7.5px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1.4;
@@ -832,7 +837,7 @@ html[data-skin="game"] ::selection {
   gap: 8px;
   color: var(--g-gold);
   font-family: var(--g-sans);
-  font-size: 8px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.2em;
   line-height: 1;
@@ -841,7 +846,7 @@ html[data-skin="game"] ::selection {
 
 .game-detail__diamond {
   color: var(--g-red);
-  font-size: 7px;
+  font-size: 8px;
 }
 
 .game-detail__title {
@@ -870,16 +875,6 @@ html[data-skin="game"] ::selection {
 }
 
 /* ── Shared content ───────────────────────────────────────── */
-
-.game-kicker {
-  color: var(--g-gold);
-  font-family: var(--g-sans);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  line-height: 1;
-  text-transform: uppercase;
-}
 
 .game-workspace {
   margin-top: 10px;
@@ -920,7 +915,7 @@ html[data-skin="game"] ::selection {
     linear-gradient(135deg, rgba(179, 39, 45, 0.7), rgba(109, 18, 25, 0.58));
   color: #fff;
   font-family: var(--g-sans);
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.14em;
   line-height: 1;
@@ -950,7 +945,7 @@ html[data-skin="game"] ::selection {
 .game-button--small {
   min-height: 29px;
   padding: 0 11px;
-  font-size: 7.5px;
+  font-size: 9.5px;
   letter-spacing: 0.1em;
 }
 
@@ -989,7 +984,7 @@ html[data-skin="game"] ::selection {
   margin-top: 6px;
   color: var(--g-muted);
   font-family: var(--g-sans);
-  font-size: 7.5px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1.25;
@@ -1022,7 +1017,7 @@ html[data-skin="game"] ::selection {
 .game-block__head h3 {
   color: var(--g-bone);
   font-family: var(--g-sans);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.18em;
   line-height: 1;
@@ -1032,7 +1027,7 @@ html[data-skin="game"] ::selection {
 .game-block__meta {
   color: var(--g-muted);
   font-family: var(--g-sans);
-  font-size: 7px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.1em;
   line-height: 1;
@@ -1056,7 +1051,7 @@ html[data-skin="game"] ::selection {
 .game-section__note {
   color: var(--g-muted);
   font-family: var(--g-sans);
-  font-size: 8px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
   line-height: 1.3;
@@ -1109,7 +1104,7 @@ html[data-skin="game"] ::selection {
   margin-top: 2px;
   color: var(--g-muted);
   font-family: var(--g-sans);
-  font-size: 7.5px;
+  font-size: 9px;
   letter-spacing: 0.1em;
   line-height: 1.2;
   text-transform: uppercase;
@@ -1154,7 +1149,7 @@ html[data-skin="game"] ::selection {
   border: 1px solid rgba(201, 169, 106, 0.3);
   color: var(--g-gold);
   font-family: var(--g-sans);
-  font-size: 6.5px;
+  font-size: 8.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.1;
@@ -1189,7 +1184,7 @@ html[data-skin="game"] ::selection {
 .game-log__time {
   color: var(--g-muted);
   font-family: var(--g-sans);
-  font-size: 7px;
+  font-size: 9px;
   letter-spacing: 0.08em;
   line-height: 1.2;
   text-transform: uppercase;
@@ -1235,7 +1230,7 @@ html[data-skin="game"] ::selection {
 .game-note__date {
   color: var(--g-muted);
   font-family: var(--g-sans);
-  font-size: 7px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1;
@@ -1244,7 +1239,7 @@ html[data-skin="game"] ::selection {
 
 .game-note__mark {
   color: var(--g-red);
-  font-size: 7px;
+  font-size: 8.5px;
 }
 
 .game-note__title {
@@ -1444,7 +1439,7 @@ html[data-skin="game"] ::selection {
 .game-system__label {
   color: var(--g-gold);
   font-family: var(--g-sans);
-  font-size: 7.5px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.18em;
   line-height: 1;
@@ -1473,7 +1468,7 @@ html[data-skin="game"] ::selection {
   border: 1px solid rgba(179, 39, 45, 0.45);
   color: #e8b6b2;
   font-family: var(--g-sans);
-  font-size: 7px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.1em;
   line-height: 1;
@@ -1521,7 +1516,7 @@ html[data-skin="game"] ::selection {
   padding: 8px clamp(20px, 3.4vw, 46px) 14px;
   color: rgba(168, 150, 138, 0.72);
   font-family: var(--g-sans);
-  font-size: 7.5px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.13em;
   line-height: 1.4;
@@ -1542,7 +1537,7 @@ html[data-skin="game"] ::selection {
   border: 1px solid rgba(201, 169, 106, 0.35);
   color: var(--g-gold);
   font-family: var(--g-sans);
-  font-size: 7px;
+  font-size: 8.5px;
   line-height: 1;
   text-align: center;
 }
@@ -1599,7 +1594,7 @@ html[data-skin="game"] .dialog__close:hover {
 
 html[data-skin="game"] .ui-field__label {
   color: var(--g-gold);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.16em;
 }
 
@@ -1607,7 +1602,7 @@ html[data-skin="game"] .ui-field__input,
 html[data-skin="game"] .ui-field__select,
 html[data-skin="game"] .ui-field__textarea {
   border: 1px solid rgba(201, 169, 106, 0.36);
-  background: rgba(0, 0, 0, 0.3);
+  background-color: rgba(0, 0, 0, 0.3);
   color: var(--g-bone);
   font-family: var(--g-body);
 }
@@ -1805,7 +1800,7 @@ html[data-skin="game"] .dialog__error {
   }
 
   .game-menu__sub {
-    font-size: 7px;
+    font-size: 8.5px;
   }
 
   .game-detail {
@@ -1826,18 +1821,26 @@ html[data-skin="game"] .dialog__error {
   }
 
   .game-top__right {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 10px 12px;
     width: 100%;
-    justify-content: space-between;
-    gap: 12px;
   }
 
   .game-clock {
-    align-items: flex-start;
-    text-align: left;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .game-live {
+    display: none;
   }
 
   .game-skins {
-    margin-left: auto;
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-left: 0;
   }
 
   .game-main {
@@ -1867,7 +1870,7 @@ html[data-skin="game"] .dialog__error {
   }
 
   .game-menu__title {
-    font-size: 11.5px;
+    font-size: 12px;
   }
 
   .game-menu__sub {
@@ -1959,7 +1962,7 @@ html[data-skin="game"] .dialog__error {
 
   .game-skins__option {
     padding: 6px 6px;
-    font-size: 7px;
+    font-size: 9px;
   }
 
   .game-menu__item {
@@ -1969,11 +1972,11 @@ html[data-skin="game"] .dialog__error {
   }
 
   .game-menu__no {
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .game-menu__title {
-    font-size: 10.5px;
+    font-size: 11.5px;
     letter-spacing: 0.04em;
   }
 

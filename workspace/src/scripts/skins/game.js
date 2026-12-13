@@ -23,7 +23,7 @@ const SECTIONS = [
   { id: "recent", no: "03", title: "Recent work", sub: "Chronicle" },
   { id: "notes", no: "04", title: "Notes", sub: "Grimoire" },
   { id: "tasks", no: "05", title: "To-dos", sub: "Ordeals" },
-  { id: "system", no: "06", title: "System", sub: "Local settings" },
+  { id: "system", no: "06", title: "System", sub: "Settings" },
 ];
 
 function pad(value) {
@@ -201,12 +201,10 @@ function renderDesk(state, stats, recent, go) {
     el(
       "div",
       { class: "game-desk__intro" },
-      el("p", { class: "game-kicker", text: "Local session · no cloud" }),
       el("h2", { class: "game-workspace", text: state.name }),
       el("p", {
         class: "game-copy",
-        text:
-          "A private chamber for the tools, notes, and oaths you return to. Every record stays in this browser.",
+        text: "A private chamber for the tools, notes, and oaths you return to.",
       }),
       el(
         "div",
@@ -322,7 +320,10 @@ function renderRecent(state) {
     el(
       "div",
       { class: "game-section__bar" },
-      el("p", { class: "game-section__note", text: "Recorded on this device only" }),
+      el("p", {
+        class: "game-section__note",
+        text: `${recent.length} ${recent.length === 1 ? "entry" : "entries"}`,
+      }),
     ),
     recent.length
       ? el("div", { class: "game-log-list game-log-list--full" }, ...recent.map(recentRow))
@@ -379,16 +380,15 @@ function renderSystem(state) {
         { class: "game-system__card" },
         el("p", { class: "game-system__label", text: "Appearance" }),
         el("p", { class: "game-system__value", text: "Theme & wallpaper" }),
-        el("p", { class: "game-system__note", text: "Stored in this browser profile." }),
+        el("p", { class: "game-system__note", text: "Theme, wallpaper, terminal palette." }),
         gameButton("Open appearance", actions.appearanceDialog, "small"),
       ),
       el(
         "section",
         { class: "game-system__card" },
         el("p", { class: "game-system__label", text: "Storage" }),
-        el("p", { class: "game-system__value", text: "This browser only" }),
+        el("p", { class: "game-system__value", text: "On this device" }),
         el("p", { class: "game-system__note", text: "Clearing site data removes this workspace." }),
-        el("span", { class: "game-system__status", text: "No account · No sync" }),
       ),
       el(
         "section",
@@ -473,7 +473,7 @@ export function renderGame(root, { state, ui, render }) {
         "div",
         { class: "game-brand__copy" },
         el("p", { class: "game-brand__name", text: "Morpheus" }),
-        el("p", { class: "game-brand__sub", text: "Night desk · local session" }),
+        el("p", { class: "game-brand__sub", text: "The night desk" }),
       ),
     ),
     el(
@@ -490,7 +490,7 @@ export function renderGame(root, { state, ui, render }) {
         "span",
         { class: "game-live" },
         el("i", { "aria-hidden": "true" }),
-        "Local",
+        "Ready",
       ),
       skinSwitch,
     ),
@@ -590,7 +590,7 @@ export function renderGame(root, { state, ui, render }) {
       el("kbd", { text: "1–6" }),
       " Jump",
     ),
-    el("p", { class: "game-foot__brand", text: "Morpheus // local only" }),
+    el("p", { class: "game-foot__brand", text: "Morpheus // night edition" }),
   );
 
   const shell = el(

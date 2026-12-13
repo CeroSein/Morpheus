@@ -235,7 +235,7 @@ export function renderTerminal(root, { state, ui, render }) {
         type: "output",
         lines: [
           { text: "MORPHEUS WORKSPACE  v1.0", tone: "accent" },
-          { text: "local-first session · no account · no sync", tone: "muted" },
+          { text: "workspace session", tone: "muted" },
           { text: `mounted “${state.name}” at ~/${slug}`, tone: "muted" },
           { text: "type `help` to list commands", tone: "muted" },
         ],
@@ -427,7 +427,7 @@ export function renderTerminal(root, { state, ui, render }) {
       "div",
       { class: "term-sidebar__foot" },
       el("span", { class: "term-live-dot", "aria-hidden": "true" }),
-      el("span", { text: "local-only · UTF-8" }),
+      el("span", { text: "UTF-8 · LF" }),
     ),
   );
 
@@ -560,7 +560,7 @@ export function renderTerminal(root, { state, ui, render }) {
       button(
         "Appearance",
         {
-          class: "term-bar-button",
+          class: "term-bar-button term-bar-button--appearance",
           type: "button",
           onclick: actions.appearanceDialog,
         },
@@ -633,7 +633,7 @@ export function renderTerminal(root, { state, ui, render }) {
     viewContent = el(
       "div",
       { class: "term-view" },
-      viewHead("pins/", "Pinned tools", `${stats.pins} links kept on this device.`, [
+      viewHead("pins/", "Pinned tools", `${stats.pins} ${stats.pins === 1 ? "link" : "links"}.`, [
         termButton("+ pin tool", actions.pinToolDialog, "accent"),
       ]),
       state.pins.length
@@ -649,7 +649,7 @@ export function renderTerminal(root, { state, ui, render }) {
     viewContent = el(
       "div",
       { class: "term-view" },
-      viewHead("recent.log", "Recent work", "Launches and note edits recorded in this browser."),
+      viewHead("recent.log", "Recent work", "Launches and note edits, newest first."),
       recent.length
         ? el("div", { class: "term-rows" }, ...recent.map(recentRow))
         : emptyState("No recent work.", "Open a pinned tool or edit a note to start this log."),
@@ -658,7 +658,7 @@ export function renderTerminal(root, { state, ui, render }) {
     viewContent = el(
       "div",
       { class: "term-view" },
-      viewHead("notes/", "Notes", `${stats.notes} notes saved locally.`, [
+      viewHead("notes/", "Notes", `${stats.notes} ${stats.notes === 1 ? "note" : "notes"}.`, [
         termButton("+ note", () => actions.noteDialog(), "accent"),
       ]),
       notes.length
@@ -684,7 +684,7 @@ export function renderTerminal(root, { state, ui, render }) {
     const lastActivity = recent[0];
     const readme = [
       { text: `# ${state.name}`, tone: "accent" },
-      { text: "// a local-first workspace. nothing here is uploaded.", tone: "muted" },
+      { text: "// a desk for the tools you return to.", tone: "muted" },
       { text: "" },
       { text: "## status" },
       { text: `pins       ${pad(stats.pins)}` },
@@ -872,7 +872,7 @@ export function renderTerminal(root, { state, ui, render }) {
       "span",
       { class: "term-console__title" },
       el("span", { class: "term-console__dot", "aria-hidden": "true" }),
-      "Terminal — local shell",
+      "Terminal — shell",
     ),
     el(
       "div",

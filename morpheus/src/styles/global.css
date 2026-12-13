@@ -9,8 +9,8 @@
   --shadow: #000000;
   --shell: #000000;
   --muted: #4d4d4d;
-  --red: #e91d2a;
-  --accent: #2ee6d6;
+  --red: #c8101d;
+  --accent: #0f9e93;
   --link: #0000ee;
   --olive: #a9d3ca;
   --sage: #b3bd95;
@@ -43,8 +43,8 @@
   --shadow: #03080a;
   --shell: #03080a;
   --muted: #a7b8b3;
-  --red: #ff6b62;
-  --accent: #2ee6d6;
+  --red: #c8101d;
+  --accent: #2fc9bc;
   --link: #8fd4ff;
   --olive: #2f4a44;
   --sage: #2f423a;
@@ -69,8 +69,8 @@
     --shadow: #03080a;
     --shell: #03080a;
     --muted: #a7b8b3;
-    --red: #ff6b62;
-    --accent: #2ee6d6;
+    --red: #c8101d;
+    --accent: #2fc9bc;
     --link: #8fd4ff;
     --olive: #2f4a44;
     --sage: #2f423a;
@@ -302,7 +302,7 @@ main:focus-visible {
 
 .masthead__kicker {
   font-family: var(--sans);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -317,25 +317,37 @@ main:focus-visible {
   min-width: 0;
 }
 
-.masthead__status {
-  display: flex;
+.masthead__workspace {
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
-  color: var(--red);
+  gap: 6px;
+  min-height: 28px;
+  border-bottom: 1px solid transparent;
+  color: var(--band-ink);
   font-family: var(--sans);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-decoration: none;
 }
 
-.masthead__status::before {
-  content: "";
-  flex: none;
-  width: 6px;
-  height: 6px;
-  background: var(--red);
+.masthead__workspace span {
+  transition: transform 140ms var(--ease);
+}
+
+.masthead__workspace:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.masthead__workspace:hover span {
+  transform: translateX(2px);
+}
+
+.masthead__workspace:focus-visible {
+  outline-color: var(--accent);
+  outline-offset: 3px;
 }
 
 .theme-toggle {
@@ -348,7 +360,7 @@ main:focus-visible {
   border: 1px solid var(--band-ink);
   color: var(--band-ink);
   font-family: var(--sans);
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.1em;
   line-height: 1;
@@ -405,6 +417,74 @@ main:focus-visible {
   display: inline;
 }
 
+/* Skins bar */
+
+.skinbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  padding: 3px var(--gutter);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--band);
+  color: var(--band-ink);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.skinbar__label {
+  color: var(--band-ink);
+  opacity: 0.62;
+}
+
+.skinbar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--band-ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.skinbar a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.skinbar__current {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 24px;
+  color: var(--accent);
+}
+
+.skinbar__current::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  background: var(--accent);
+}
+
+.skinbar__all {
+  margin-left: auto;
+}
+
+.skinbar__all span {
+  display: inline-block;
+  margin-left: 3px;
+}
+
+.skinbar :focus-visible {
+  outline-color: var(--accent);
+  outline-offset: 2px;
+}
+
 /* ── Hero ─────────────────────────────────────────────────── */
 
 .hero {
@@ -434,7 +514,7 @@ main:focus-visible {
   align-items: center;
   padding: 7px 10px;
   font-family: var(--sans);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.11em;
   line-height: 1;
@@ -513,7 +593,7 @@ main:focus-visible {
 
 .search__label {
   font-family: var(--sans);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1;
@@ -522,7 +602,7 @@ main:focus-visible {
 
 .search__shortcut {
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -536,7 +616,7 @@ main:focus-visible {
   border: 1px solid var(--ink);
   background: var(--paper);
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.2;
   text-align: center;
 }
@@ -586,7 +666,7 @@ main:focus-visible {
   background: var(--ink);
   color: var(--paper);
   font-family: var(--display);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.01em;
   line-height: 1;
@@ -596,7 +676,7 @@ main:focus-visible {
 
 .search__submit:hover {
   background: var(--red);
-  color: var(--on-bright);
+  color: #fff;
 }
 
 .search__arrow {
@@ -623,7 +703,7 @@ main:focus-visible {
   background: var(--ink);
   color: var(--paper);
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1;
@@ -633,7 +713,7 @@ main:focus-visible {
 .task-link {
   color: var(--link);
   font-family: var(--serif);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.3;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -657,7 +737,7 @@ main:focus-visible {
   margin-left: auto;
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.1em;
   line-height: 1;
@@ -666,21 +746,6 @@ main:focus-visible {
   text-transform: uppercase;
 }
 
-.privacy {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 15px;
-  font-size: 13px;
-  line-height: 1.3;
-  animation: rise 0.5s 0.56s var(--ease) both;
-}
-
-.privacy svg {
-  flex: none;
-  width: 14px;
-  height: 14px;
-}
 
 /* ── Index card ───────────────────────────────────────────── */
 
@@ -718,7 +783,7 @@ main:focus-visible {
   align-items: center;
   gap: 8px;
   font-family: var(--display);
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 900;
   line-height: 1;
   letter-spacing: 0.02em;
@@ -733,9 +798,12 @@ main:focus-visible {
 }
 
 .index-card__count {
+  display: inline-flex;
+  justify-content: flex-end;
+  gap: 4px;
   color: var(--band-ink);
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.1em;
   line-height: 1;
@@ -748,30 +816,30 @@ main:focus-visible {
 }
 
 .index-card__body {
-  min-height: 258px;
-  padding: 12px 14px 10px;
+  min-height: 278px;
+  padding: 14px 16px 12px;
 }
 
 .index-list {
   padding: 0;
   list-style: none;
   columns: 2;
-  column-gap: 18px;
+  column-gap: 20px;
 }
 
 .index-list__item {
   display: flex;
   align-items: baseline;
-  gap: 7px;
+  gap: 8px;
   break-inside: avoid;
-  padding: 2.5px 0;
+  padding: 3.5px 0;
 }
 
 .index-list__num {
   flex: none;
-  width: 15px;
+  width: 18px;
   font-family: var(--sans);
-  font-size: 8.5px;
+  font-size: 10.5px;
   font-weight: 700;
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
@@ -779,7 +847,7 @@ main:focus-visible {
 
 .index-list__name {
   font-family: var(--serif);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.25;
 }
 
@@ -797,8 +865,8 @@ main:focus-visible {
 
 .index-card.is-filtered .index-list__item {
   display: grid;
-  grid-template-columns: 15px 1fr;
-  gap: 0 7px;
+  grid-template-columns: 20px 1fr;
+  gap: 0 8px;
   padding: 7px 0;
   border-bottom: 1px dotted var(--ink);
 }
@@ -809,7 +877,7 @@ main:focus-visible {
 
 .index-card.is-filtered .index-list__name {
   grid-column: 2;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .index-card.is-filtered .index-list__tasks {
@@ -818,7 +886,7 @@ main:focus-visible {
   margin-top: 1px;
   color: var(--muted);
   font-family: var(--serif);
-  font-size: 11.5px;
+  font-size: 12.5px;
   line-height: 1.3;
 }
 
@@ -829,7 +897,7 @@ main:focus-visible {
   justify-content: center;
   gap: 10px;
   min-height: 232px;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .index-empty__clear {
@@ -838,7 +906,7 @@ main:focus-visible {
   background: var(--ink);
   color: var(--paper);
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.1em;
   line-height: 1;
@@ -854,7 +922,7 @@ main:focus-visible {
   padding: 10px 14px 11px;
   border-top: 2px solid var(--ink);
   background: var(--red);
-  color: var(--on-bright);
+  color: #fff;
 }
 
 .index-card__note-title {
@@ -863,7 +931,7 @@ main:focus-visible {
   gap: 6px;
   margin-bottom: 3px;
   font-family: var(--display);
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 900;
   line-height: 1.1;
   text-transform: uppercase;
@@ -874,12 +942,12 @@ main:focus-visible {
   flex: none;
   width: 5px;
   height: 5px;
-  background: var(--on-bright);
+  background: #fff;
 }
 
 .index-card__note p:last-child {
   max-width: 48ch;
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.35;
 }
 
@@ -894,7 +962,7 @@ main:focus-visible {
 
 .index-card__serial {
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -916,7 +984,7 @@ main:focus-visible {
   box-shadow: 3px 3px 0 var(--stamp-line);
   color: var(--on-bright);
   font-family: var(--display);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 900;
   line-height: 1;
   letter-spacing: 0.02em;
@@ -980,7 +1048,7 @@ main:focus-visible {
 
 .how__title {
   font-family: var(--sans);
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.1em;
   line-height: 1;
@@ -989,7 +1057,7 @@ main:focus-visible {
 
 .how__step p {
   max-width: 38ch;
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.35;
 }
 
@@ -1081,7 +1149,7 @@ main:focus-visible {
 .ticker__item {
   padding: 0 12px;
   font-family: var(--display);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 900;
   letter-spacing: 0.03em;
   line-height: 1;
@@ -1105,7 +1173,7 @@ main:focus-visible {
   background: var(--accent);
   color: var(--on-bright);
   font-family: var(--display);
-  font-size: 9px;
+  font-size: 10.5px;
   font-weight: 900;
   letter-spacing: 0.02em;
   line-height: 1;
@@ -1117,7 +1185,7 @@ main:focus-visible {
 
 .ticker__cap:hover {
   background: var(--red);
-  color: var(--on-bright);
+  color: #fff;
   text-decoration: none;
 }
 
@@ -1222,7 +1290,7 @@ main:focus-visible {
 
 .desk__no {
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1;
@@ -1279,7 +1347,7 @@ main:focus-visible {
 
 .desk__audience {
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
   line-height: 1;
@@ -1310,7 +1378,7 @@ main:focus-visible {
 
 .desk__copy {
   margin-top: 12px;
-  font-size: 14px;
+  font-size: 14.5px;
   line-height: 1.45;
   text-wrap: pretty;
 }
@@ -1320,7 +1388,7 @@ main:focus-visible {
   padding-top: 10px;
   border-top: 1px solid var(--ink);
   font-family: var(--sans);
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1;
@@ -1345,7 +1413,7 @@ main:focus-visible {
   width: 100%;
   padding: 2px 0;
   font-family: var(--serif);
-  font-size: 13.5px;
+  font-size: 14.5px;
   line-height: 1.3;
   text-align: left;
   text-decoration: underline;
@@ -1371,7 +1439,7 @@ main:focus-visible {
   border-top: 1px solid var(--ink);
   background: var(--paper);
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.1em;
   line-height: 1.4;
@@ -1456,7 +1524,7 @@ main:focus-visible {
 .promise__point p {
   max-width: 34ch;
   margin-top: 6px;
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -1464,12 +1532,6 @@ main:focus-visible {
   position: relative;
   margin-top: clamp(38px, 5vw, 58px);
   border: 2px solid var(--band-ink);
-}
-
-.promise__sticker {
-  top: -14px;
-  right: 18px;
-  transform: rotate(-2deg);
 }
 
 .route__head {
@@ -1480,7 +1542,7 @@ main:focus-visible {
   background: var(--band-ink);
   color: var(--band);
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1.3;
@@ -1504,7 +1566,7 @@ main:focus-visible {
 .route__num {
   color: var(--accent);
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1;
@@ -1524,7 +1586,7 @@ main:focus-visible {
 .route__note {
   display: block;
   margin-top: 5px;
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.35;
 }
 
@@ -1540,7 +1602,7 @@ main:focus-visible {
 .route__foot {
   padding: 10px 14px;
   border-top: 1px solid var(--band-ink);
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.45;
 }
 
@@ -1588,7 +1650,7 @@ main:focus-visible {
   background: var(--band);
   color: var(--band-ink);
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1.3;
@@ -1606,7 +1668,7 @@ main:focus-visible {
 .panel__intro {
   padding-bottom: 10px;
   border-bottom: 1px solid var(--ink);
-  font-size: 13px;
+  font-size: 14px;
   font-style: italic;
   line-height: 1.4;
 }
@@ -1624,7 +1686,7 @@ main:focus-visible {
   gap: 8px;
   padding: 9px 0;
   border-bottom: 1px dotted var(--ink);
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.35;
 }
 
@@ -1636,7 +1698,7 @@ main:focus-visible {
   counter-increment: test;
   content: counter(test, decimal-leading-zero);
   font-family: var(--sans);
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.7;
@@ -1647,7 +1709,7 @@ main:focus-visible {
   padding-top: 10px;
   border-top: 1px solid var(--ink);
   font-family: var(--sans);
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.5;
@@ -1687,7 +1749,7 @@ main:focus-visible {
 
 .log-row__label {
   font-family: var(--sans);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.05em;
   line-height: 1.2;
@@ -1695,7 +1757,7 @@ main:focus-visible {
 }
 
 .log-row__meta {
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-style: italic;
   line-height: 1.3;
 }
@@ -1705,7 +1767,7 @@ main:focus-visible {
   padding: 4px 6px;
   border: 1px solid var(--ink);
   font-family: var(--sans);
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.2;
@@ -1755,7 +1817,7 @@ main:focus-visible {
 
 .rooms__label {
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1;
@@ -1774,7 +1836,7 @@ main:focus-visible {
 
 .rooms__note {
   margin-top: 6px;
-  font-size: 12.5px;
+  font-size: 13.5px;
   line-height: 1.4;
 }
 
@@ -1805,7 +1867,7 @@ main:focus-visible {
   padding: 4px 6px;
   border: 1px solid var(--ink);
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1;
@@ -1841,48 +1903,6 @@ main:focus-visible {
   text-wrap: pretty;
 }
 
-.questions__card {
-  margin-top: 24px;
-  padding: 14px 16px;
-  border: 2px solid var(--stamp-line);
-  background: var(--accent);
-  box-shadow: 4px 4px 0 var(--shadow);
-  color: var(--on-bright);
-}
-
-.questions__card-title {
-  font-family: var(--sans);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.questions__card p + p {
-  margin-top: 6px;
-  font-size: 14px;
-  line-height: 1.4;
-}
-
-.questions__card a {
-  display: inline-block;
-  margin-top: 10px;
-  font-family: var(--sans);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-:root[data-theme="dark"] .questions__card a {
-  color: var(--on-bright);
-}
-
-:root[data-theme="dark"] .questions__card a:focus-visible {
-  outline-color: var(--on-bright);
-}
-
 .faq {
   border-top: 2px solid var(--ink);
 }
@@ -1912,7 +1932,7 @@ main:focus-visible {
 
 .faq__num {
   font-family: var(--sans);
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.5;
@@ -1920,7 +1940,7 @@ main:focus-visible {
 
 .faq__q {
   font-family: var(--sans);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1.35;
@@ -1941,7 +1961,7 @@ main:focus-visible {
 .faq__a {
   max-width: 65ch;
   padding: 0 30px 16px 34px;
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.5;
   text-wrap: pretty;
   animation: fade 180ms both;
@@ -1970,7 +1990,7 @@ main:focus-visible {
   border-right: 1px solid var(--ink);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.1em;
   line-height: 1.2;
@@ -2040,7 +2060,7 @@ main:focus-visible {
 
 .footer__tag {
   margin-top: 16px;
-  font-size: 14px;
+  font-size: 15px;
   font-style: italic;
 }
 
@@ -2055,16 +2075,10 @@ main:focus-visible {
 .footer__status-title {
   color: var(--accent);
   font-family: var(--display);
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 900;
   line-height: 1.1;
   text-transform: uppercase;
-}
-
-.footer__status p + p {
-  margin-top: 6px;
-  font-size: 13px;
-  line-height: 1.35;
 }
 
 .footer__serial {
@@ -2073,7 +2087,7 @@ main:focus-visible {
   padding-top: 8px;
   border-top: 1px solid var(--band-ink);
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.1em;
   line-height: 1.2;
@@ -2086,7 +2100,7 @@ main:focus-visible {
   gap: 24px;
   padding: 12px var(--gutter) 16px;
   border-top: 1px solid var(--ink);
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.4;
 }
 
@@ -2150,6 +2164,10 @@ main:focus-visible {
 
   .masthead__kicker {
     display: none;
+  }
+
+  .skinbar {
+    gap: 6px 13px;
   }
 
   .hero {
@@ -2299,10 +2317,8 @@ main:focus-visible {
     gap: 9px;
   }
 
-  .masthead__status {
-    gap: 6px;
-    font-size: 9px;
-    letter-spacing: 0.06em;
+  .masthead__workspace {
+    font-size: 11.5px;
   }
 
   .theme-toggle {
@@ -2312,6 +2328,17 @@ main:focus-visible {
 
   .theme-toggle__label {
     display: none;
+  }
+
+  .skinbar {
+    gap: 0 10px;
+    padding: 3px 16px 4px;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+  }
+
+  .skinbar__all {
+    margin-left: 0;
   }
 
   .hero {
@@ -2326,7 +2353,7 @@ main:focus-visible {
   .eyebrow__num,
   .eyebrow__text {
     padding: 6px 8px;
-    font-size: 9px;
+    font-size: 10.5px;
   }
 
   .hero__title {
@@ -2390,16 +2417,16 @@ main:focus-visible {
   }
 
   .index-card__title {
-    font-size: 13px;
+    font-size: 16px;
   }
 
   .index-card__count {
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .index-card__body {
-    min-height: 242px;
-    padding: 10px 12px 8px;
+    min-height: 252px;
+    padding: 12px 12px 10px;
   }
 
   .index-list {
@@ -2407,17 +2434,17 @@ main:focus-visible {
   }
 
   .index-list__item {
-    gap: 5px;
-    padding: 2px 0;
+    gap: 6px;
+    padding: 3px 0;
   }
 
   .index-list__num {
-    width: 14px;
-    font-size: 8px;
+    width: 16px;
+    font-size: 10px;
   }
 
   .index-list__name {
-    font-size: 12.5px;
+    font-size: 13.5px;
   }
 
   .index-empty {
@@ -2457,7 +2484,7 @@ main:focus-visible {
   }
 
   .how__title {
-    font-size: 9.5px;
+    font-size: 11px;
   }
 
   .ticker {
@@ -2466,7 +2493,7 @@ main:focus-visible {
 
   .ticker__item {
     padding: 0 10px;
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .ticker__pause {
@@ -2476,7 +2503,7 @@ main:focus-visible {
   .ticker__cap {
     gap: 4px;
     padding: 0 10px;
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .ticker__cap-long {
@@ -2525,7 +2552,7 @@ main:focus-visible {
   }
 
   .desk__copy {
-    font-size: 13.5px;
+    font-size: 14px;
   }
 
   .desk__label {
@@ -2539,7 +2566,7 @@ main:focus-visible {
 
   .desk-task {
     padding: 4px 0;
-    font-size: 14px;
+    font-size: 14.5px;
   }
 
   .promise {
@@ -2570,15 +2597,10 @@ main:focus-visible {
     margin-top: 34px;
   }
 
-  .promise__sticker {
-    top: -13px;
-    right: 12px;
-  }
-
   .route__head {
     flex-wrap: wrap;
     gap: 3px;
-    font-size: 8px;
+    font-size: 10px;
   }
 
   .route__step {
@@ -2594,7 +2616,7 @@ main:focus-visible {
   }
 
   .route__foot {
-    font-size: 11px;
+    font-size: 12.5px;
   }
 
   .build {
@@ -2623,11 +2645,11 @@ main:focus-visible {
   }
 
   .panel__intro {
-    font-size: 12.5px;
+    font-size: 13.5px;
   }
 
   .test-list li {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .build__sticker {
@@ -2657,10 +2679,6 @@ main:focus-visible {
     margin-top: 22px;
   }
 
-  .questions__card {
-    box-shadow: 4px 4px 0 var(--shadow);
-  }
-
   .faq summary {
     grid-template-columns: 20px 1fr 18px;
     gap: 8px;
@@ -2668,7 +2686,7 @@ main:focus-visible {
   }
 
   .faq__q {
-    font-size: 12px;
+    font-size: 13.5px;
   }
 
   .faq__a {
@@ -2715,11 +2733,21 @@ main:focus-visible {
     flex-direction: column;
     gap: 8px;
     padding: 12px 20px 16px;
-    font-size: 11px;
+    font-size: 12.5px;
   }
 
   .footer__legal p:last-child {
     text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .search__meta {
+    gap: 7px 14px;
+  }
+
+  .task-link + .task-link::before {
+    content: none;
   }
 }
 
@@ -2732,11 +2760,5 @@ main:focus-visible {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-@media (max-width: 359px) {
-  .masthead__status-long {
-    display: none;
   }
 }

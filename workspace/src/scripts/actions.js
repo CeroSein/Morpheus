@@ -44,7 +44,7 @@ export function renameWorkspaceDialog() {
     title: "Name your workspace",
     eyebrow: "Desk record",
     submitLabel: "Save name",
-    intro: "This name stays on this device and appears on every skin.",
+    intro: "The name appears on every skin.",
     fields: [
       {
         name: "name",
@@ -67,7 +67,7 @@ export function pinToolDialog() {
     title: "Pin a tool",
     eyebrow: "Pinned tools",
     submitLabel: "Pin tool",
-    intro: "Add any browser tool by name and website. The link stays on this device.",
+    intro: "Add any browser tool by name and website.",
     fields: [
       {
         name: "title",
@@ -168,7 +168,7 @@ export function deleteNoteDialog(note) {
   confirmAction({
     title: "Delete this note?",
     eyebrow: "Notes",
-    message: `“${note.title}” will be removed from this browser. This cannot be undone.`,
+    message: `“${note.title}” will be removed. This cannot be undone.`,
     confirmLabel: "Delete note",
     onConfirm: async () => {
       const result = await removeNote(note.id);
@@ -194,7 +194,7 @@ export function deleteTaskDialog(task) {
   confirmAction({
     title: "Delete this to-do?",
     eyebrow: "To-dos",
-    message: `“${task.title}” will be removed from this browser. This cannot be undone.`,
+    message: `“${task.title}” will be removed. This cannot be undone.`,
     confirmLabel: "Delete to-do",
     onConfirm: () => {
       const result = removeTask(task.id);
@@ -209,23 +209,23 @@ export function appearanceDialog() {
   const fields = [
     {
       name: "theme",
-      label: "Theme",
+      label: "Desk tone",
       type: "select",
       value: state.theme,
       options: [
-        { value: "paper", label: "Paper — day desk" },
-        { value: "night", label: "Night — dark desk" },
+        { value: "paper", label: "Paper" },
+        { value: "night", label: "Night" },
       ],
-      hint: "Themes colour the Original skin. Game and Terminal keep their own palettes.",
+      hint: "Colors the Original desk.",
       required: true,
     },
     {
       name: "wallpaper",
-      label: "Personal wallpaper",
+      label: "Backdrop",
       type: "file",
       accept: "image/png,image/jpeg,image/webp",
       required: false,
-      hint: "JPG, PNG or WebP. Resized and stored in this browser only.",
+      hint: "JPG, PNG or WebP. Resized before saving.",
     },
     {
       name: "terminalTheme",
@@ -236,7 +236,7 @@ export function appearanceDialog() {
         value: id,
         label: TERMINAL_THEME_LABELS[id],
       })),
-      hint: "Separate from the Original paper/night theme. Applies to the Terminal skin.",
+      hint: "Applies to the Terminal skin only.",
       required: true,
     },
   ];
@@ -244,7 +244,7 @@ export function appearanceDialog() {
   if (state.wallpaper) {
     fields.push({
       name: "removeWallpaper",
-      label: "Remove the current wallpaper",
+      label: "Remove current backdrop",
       type: "checkbox",
       value: false,
       required: false,
@@ -252,12 +252,12 @@ export function appearanceDialog() {
   }
 
   openForm({
-    title: "Workspace appearance",
-    eyebrow: "Local settings",
-    submitLabel: "Save appearance",
+    title: "Appearance",
+    eyebrow: "Desk settings",
+    submitLabel: "Apply",
     wide: true,
-    busyLabel: "Saving appearance…",
-    intro: "Theme and wallpaper belong to this browser profile. Clearing site data removes them.",
+    busyLabel: "Applying…",
+    intro: "Choose a desk tone, a backdrop, and the terminal palette.",
     fields,
     onSubmit: async ({ theme, wallpaper, removeWallpaper, terminalTheme }) => {
       let nextWallpaper;

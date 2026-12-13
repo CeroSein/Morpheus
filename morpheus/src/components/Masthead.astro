@@ -5,10 +5,9 @@
     </a>
     <p class="masthead__kicker">The dream desk catalog</p>
     <div class="masthead__tools">
-      <a style="color: var(--band-ink); font: 700 12px var(--sans)" href="https://morpheus-workspace-cero.pages.dev/">Workspace</a>
-      <p class="masthead__status">
-        <span class="masthead__status-long">Local-first &middot; </span>No account
-      </p>
+      <a class="masthead__workspace" href="https://morpheus-workspace-cero.pages.dev/">
+        Workspace <span aria-hidden="true">&rarr;</span>
+      </a>
       <button
         class="theme-toggle"
         type="button"
@@ -43,4 +42,13 @@
       <span class="sr-only" data-theme-live role="status" aria-live="polite"></span>
     </div>
   </div>
+
+  <nav class="skinbar" aria-label="Skins">
+    <span class="skinbar__label">Skins</span>
+    <span class="skinbar__current" aria-current="page">Original</span>
+    <a href="/skins/magazine/index.html">Magazine</a>
+    <a href="/skins/onebit/index.html">Desktop</a>
+    <a href="/skins/zine/index.html">Zine</a>
+    <a class="skinbar__all" href="/skins/index.html">All skins <span aria-hidden="true">&rarr;</span></a>
+  </nav>
 </header>

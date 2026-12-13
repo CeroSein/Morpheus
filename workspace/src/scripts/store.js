@@ -27,7 +27,7 @@ export const TERMINAL_THEME_LABELS = {
   monokai: "Monokai",
 };
 export const TERMINAL_THEME_INFO = {
-  morpheus: { label: "Morpheus", family: "Local", bg: "#080c0d", accent: "#4fe3c1" },
+  morpheus: { label: "Morpheus", family: "Local", bg: "#080c0d", accent: "#3fc9b5" },
   "dark-plus": { label: "Dark+", family: "VS Code", bg: "#1e1e1e", accent: "#4ec9b0" },
   "light-plus": { label: "Light+", family: "VS Code", bg: "#ffffff", accent: "#007acc" },
   "solarized-dark": { label: "Solarized", family: "Dark", bg: "#002b36", accent: "#2aa198" },

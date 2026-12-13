@@ -191,9 +191,6 @@ export function renderOriginal(root, { state, ui }) {
   );
 
   const tickerWords = [
-    "Local-only workspace",
-    "No account",
-    "No sync",
     "Pinned tools",
     "Recent work",
     "Notes",
@@ -219,16 +216,10 @@ export function renderOriginal(root, { state, ui }) {
       "div",
       { class: "orig-masthead__bar" },
       brand,
-      el("p", { class: "orig-masthead__kicker", text: "Personal workspace · local only" }),
+      el("p", { class: "orig-masthead__kicker", text: "Personal desk" }),
       el(
         "div",
         { class: "orig-masthead__tools" },
-        el(
-          "span",
-          { class: "orig-status" },
-          el("span", { class: "orig-status__dot", "aria-hidden": "true" }),
-          "Saved in this browser",
-        ),
         button("Appearance", { class: "orig-button orig-button--ghost" }, actions.appearanceDialog),
         button("Pin tool", { class: "orig-button orig-button--bright" }, actions.pinToolDialog),
       ),
@@ -247,19 +238,18 @@ export function renderOriginal(root, { state, ui }) {
         "div",
         { class: "orig-eyebrow" },
         el("span", { class: "orig-eyebrow__num", text: "01" }),
-        el("span", { class: "orig-eyebrow__text", text: "Personal workspace" }),
+        el("span", { class: "orig-eyebrow__text", text: "The desk" }),
       ),
       el("h1", { class: "orig-title", id: "orig-workspace-name", text: state.name }),
       el("p", {
         class: "orig-lede",
-        text:
-          "Pins, recent work, notes, and to-dos for the tools you return to. Everything on this desk stays in this browser.",
+        text: "Pins, recent work, notes, and to-dos for the tools you return to.",
       }),
       el(
         "div",
         { class: "orig-hero__actions" },
         button("Rename workspace", { class: "orig-button" }, actions.renameWorkspaceDialog),
-        el("span", { class: "orig-stamp", text: "No account · No sync" }),
+        el("span", { class: "orig-stamp", text: "Desk 001" }),
       ),
     ),
     el(
@@ -274,7 +264,7 @@ export function renderOriginal(root, { state, ui }) {
       el(
         "dl",
         { class: "orig-record__list" },
-        el("div", {}, el("dt", { text: "Owner" }), el("dd", { text: "This browser" })),
+        el("div", {}, el("dt", { text: "Owner" }), el("dd", { text: "You" })),
         el("div", {}, el("dt", { text: "Pinned tools" }), el("dd", { text: sectionNumber(stats.pins) })),
         el("div", {}, el("dt", { text: "Notes" }), el("dd", { text: sectionNumber(stats.notes) })),
         el("div", {}, el("dt", { text: "Open to-dos" }), el("dd", { text: sectionNumber(stats.openTasks) })),
@@ -379,7 +369,7 @@ export function renderOriginal(root, { state, ui }) {
       el("p", { class: "orig-footer__brand", text: "MORPHEUS WORKSPACE" }),
       el("p", {
         class: "orig-footer__note",
-        text: "Saved in this browser. Clearing site data removes this workspace.",
+        text: "Kept on this device. Clearing site data erases the workspace.",
       }),
     ),
     el(
@@ -389,7 +379,7 @@ export function renderOriginal(root, { state, ui }) {
       button("Game menu", { class: "orig-link" }, () => actions.switchSkin("game")),
       button("Terminal", { class: "orig-link" }, () => actions.switchSkin("terminal")),
     ),
-    el("span", { class: "orig-footer__serial", text: "MWS-001 · LOCAL EDITION" }),
+    el("span", { class: "orig-footer__serial", text: "MWS-001" }),
   );
 
   const main = el(

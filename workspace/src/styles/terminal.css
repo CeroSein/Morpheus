@@ -16,14 +16,14 @@ html[data-skin="terminal"] {
   --t-bright: #eef7f4;
   --t-muted: #6f8883;
   --t-faint: #3d5b58;
-  --t-green: #4fe3c1;
-  --t-accent-rgb: 79 227 193;
+  --t-green: #3fc9b5;
+  --t-accent-rgb: 63 201 181;
   --t-blue: #7aa2f7;
   --t-amber: #e5c07b;
   --t-red: #ff6b6b;
   --t-purple: #bb9af7;
   --t-scroll: #29413f;
-  --t-selection: rgb(79 227 193 / 0.35);
+  --t-selection: rgb(63 201 181 / 0.35);
   --t-on-accent: #04110e;
   --t-toast-bg: #0d1a18;
   --t-toast-ink: #c9f7ea;
@@ -188,12 +188,17 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
 
 .term-shell {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 40px minmax(0, 1fr) 25px;
   width: 100%;
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
   background: var(--t-bg);
+}
+
+.term-shell > * {
+  min-width: 0;
 }
 
 /* -- Title bar -- */
@@ -245,7 +250,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
 
 .term-titlebar__title {
   color: var(--t-muted);
-  font-size: 10.5px;
+  font-size: 11.5px;
   letter-spacing: 0.01em;
   line-height: 1;
   white-space: nowrap;
@@ -262,7 +267,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   background: transparent;
   color: var(--t-muted);
   font-family: var(--t-mono);
-  font-size: 9.5px;
+  font-size: 10.5px;
   line-height: 1;
   white-space: nowrap;
 }
@@ -290,7 +295,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   padding: 4px 6px;
   color: var(--t-muted);
   font-family: var(--t-mono);
-  font-size: 8.5px;
+  font-size: 9.5px;
   line-height: 1;
 }
 
@@ -320,7 +325,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   background: transparent;
   color: var(--t-muted);
   font-family: var(--t-mono);
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
   white-space: nowrap;
 }
@@ -351,7 +356,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
 
 .term-palette__caret {
   color: var(--t-faint);
-  font-size: 7px;
+  font-size: 8px;
 }
 
 .term-palette__menu {
@@ -372,7 +377,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   display: block;
   padding: 5px 7px 7px;
   color: var(--t-faint);
-  font-size: 8px;
+  font-size: 9px;
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
@@ -386,7 +391,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   padding: 6px 7px;
   color: var(--t-ink);
   font-family: var(--t-mono);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.2;
   text-align: left;
 }
@@ -412,13 +417,13 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
 
 .term-palette__option-family {
   color: var(--t-muted);
-  font-size: 8px;
+  font-size: 9px;
   letter-spacing: 0.04em;
 }
 
 .term-palette__check {
   color: var(--t-green);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 @keyframes term-menu-in {
@@ -459,7 +464,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   padding: 0 11px;
   border-bottom: 1px solid var(--t-line);
   color: var(--t-muted);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.13em;
   line-height: 1;
   text-transform: uppercase;
@@ -491,7 +496,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   padding: 0 11px;
   border-top: 1px solid var(--t-line);
   color: var(--t-muted);
-  font-size: 8.5px;
+  font-size: 9.5px;
   line-height: 1;
 }
 
@@ -521,7 +526,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   background: transparent;
   color: var(--t-ink);
   font-family: var(--t-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1;
   text-align: left;
 }
@@ -560,7 +565,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   display: inline-block;
   width: 11px;
   color: var(--t-muted);
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
 }
 
@@ -580,7 +585,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   min-height: 25px;
   padding: 0 10px;
   color: var(--t-muted);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.04em;
   line-height: 1;
   list-style: none;
@@ -609,7 +614,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   margin-left: auto;
   padding-right: 10px;
   color: color-mix(in srgb, var(--t-muted) 72%, transparent);
-  font-size: 9px;
+  font-size: 10px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -628,7 +633,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   padding: 0 10px 0 39px;
   color: var(--t-muted);
   font-family: var(--t-mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   line-height: 1;
   text-align: left;
 }
@@ -648,7 +653,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
 .term-tree__item-meta {
   flex: none;
   color: color-mix(in srgb, var(--t-blue) 70%, transparent);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .term-tree__item--note .term-tree__item-meta {
@@ -658,7 +663,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
 .term-tree__empty {
   padding: 3px 10px 4px 39px;
   color: color-mix(in srgb, var(--t-muted) 55%, transparent);
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-style: italic;
 }
 
@@ -703,7 +708,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   background: transparent;
   color: var(--t-muted);
   font-family: var(--t-mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   line-height: 1;
 }
 
@@ -737,7 +742,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   border-bottom: 1px solid var(--t-line);
   background: var(--t-crumbs);
   color: var(--t-muted);
-  font-size: 9.5px;
+  font-size: 10.5px;
   line-height: 1;
   white-space: nowrap;
   overflow: hidden;
@@ -809,7 +814,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
 
 .term-kicker {
   color: var(--t-green);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.16em;
   line-height: 1;
   text-transform: uppercase;
@@ -834,7 +839,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
 .term-view-sub {
   margin-top: 7px;
   color: var(--t-muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -857,7 +862,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   background: var(--t-panel-2);
   color: var(--t-ink);
   font-family: var(--t-mono);
-  font-size: 9.5px;
+  font-size: 10.5px;
   letter-spacing: 0.02em;
   line-height: 1;
   white-space: nowrap;
@@ -885,7 +890,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   border: 0;
   background: transparent;
   color: var(--t-blue);
-  font-size: 9.5px;
+  font-size: 10.5px;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -935,7 +940,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   gap: 10px;
   min-height: 21px;
   color: var(--t-ink);
-  font-size: 11.5px;
+  font-size: 12.5px;
   line-height: 1.7;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -990,7 +995,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   padding: 8px 10px;
   border-bottom: 1px solid var(--t-line);
   color: var(--t-muted);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.1em;
   line-height: 1;
   text-transform: uppercase;
@@ -1024,7 +1029,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
 
 .term-mini-log__title {
   min-width: 0;
-  font-size: 10.5px;
+  font-size: 11.5px;
   line-height: 1.3;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1034,14 +1039,14 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
 .term-mini-log__time {
   grid-column: 2;
   color: var(--t-muted);
-  font-size: 8px;
+  font-size: 9.5px;
   line-height: 1.2;
 }
 
 .term-mini-log__empty {
   padding: 14px 10px;
   color: var(--t-muted);
-  font-size: 10px;
+  font-size: 11px;
   font-style: italic;
 }
 
@@ -1071,7 +1076,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
 
 .term-row__idx {
   color: var(--t-faint);
-  font-size: 10px;
+  font-size: 10.5px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1111,7 +1116,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   display: block;
   margin-top: 2px;
   color: var(--t-muted);
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.25;
 }
 
@@ -1131,7 +1136,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   padding: 2px 4px;
   border: 1px solid color-mix(in srgb, var(--t-blue) 32%, transparent);
   color: var(--t-blue);
-  font-size: 8px;
+  font-size: 9px;
   line-height: 1.1;
   text-align: center;
   text-transform: uppercase;
@@ -1170,13 +1175,13 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
 
 .term-note__file {
   color: var(--t-amber);
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
 }
 
 .term-note__time {
   color: var(--t-muted);
-  font-size: 8px;
+  font-size: 9.5px;
   line-height: 1;
 }
 
@@ -1194,7 +1199,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   flex: 1;
   margin: 6px 11px 12px;
   color: var(--t-muted);
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
@@ -1229,7 +1234,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
 
 .term-task-form__prompt {
   color: var(--t-green);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .term-input {
@@ -1241,7 +1246,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   background: transparent;
   color: var(--t-bright);
   font-family: var(--t-mono);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .term-input::placeholder {
@@ -1273,7 +1278,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   gap: 9px;
   min-width: 0;
   color: var(--t-ink);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   cursor: pointer;
 }
@@ -1319,7 +1324,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
 
 .term-empty__message {
   color: var(--t-ink);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -1330,7 +1335,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
 
 .term-empty__hint {
   color: var(--t-muted);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.5;
 }
 
@@ -1372,7 +1377,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   align-items: center;
   gap: 7px;
   color: var(--t-muted);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.06em;
   line-height: 1;
 }
@@ -1394,7 +1399,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   min-height: 0;
   padding: 10px 13px;
   overflow-y: auto;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.62;
   scrollbar-width: thin;
   scrollbar-color: var(--t-scroll) transparent;
@@ -1483,14 +1488,14 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
 .term-prompt__path {
   flex: none;
   color: var(--t-blue);
-  font-size: 10.5px;
+  font-size: 11.5px;
   white-space: nowrap;
 }
 
 .term-prompt__dollar {
   flex: none;
   color: var(--t-muted);
-  font-size: 10.5px;
+  font-size: 11.5px;
 }
 
 .term-prompt__input {
@@ -1502,7 +1507,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   background: transparent;
   color: var(--t-bright);
   font-family: var(--t-mono);
-  font-size: 11px;
+  font-size: 12px;
   caret-color: var(--t-green);
 }
 
@@ -1522,7 +1527,7 @@ html[data-skin="terminal"][data-term-theme="light-plus"] ::selection {
   border-top: 1px solid var(--t-line);
   background: var(--t-panel);
   color: var(--t-muted);
-  font-size: 8.5px;
+  font-size: 10px;
   line-height: 1;
 }
 
@@ -1580,7 +1585,7 @@ html[data-skin="terminal"] .dialog__head {
 html[data-skin="terminal"] .dialog__eyebrow {
   color: var(--t-green);
   font-family: var(--t-mono);
-  font-size: 8px;
+  font-size: 9.5px;
   letter-spacing: 0.16em;
 }
 
@@ -1612,14 +1617,14 @@ html[data-skin="terminal"] .dialog__intro,
 html[data-skin="terminal"] .dialog__message {
   color: var(--t-muted);
   font-family: var(--t-mono);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.6;
 }
 
 html[data-skin="terminal"] .ui-field__label {
   color: var(--t-green);
   font-family: var(--t-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.08em;
 }
 
@@ -1632,10 +1637,10 @@ html[data-skin="terminal"] .ui-field__input,
 html[data-skin="terminal"] .ui-field__select,
 html[data-skin="terminal"] .ui-field__textarea {
   border: 1px solid var(--t-line);
-  background: var(--t-field);
+  background-color: var(--t-field);
   color: var(--t-bright);
   font-family: var(--t-mono);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 html[data-skin="terminal"] .ui-field__input:focus,
@@ -1648,7 +1653,7 @@ html[data-skin="terminal"] .ui-field__textarea:focus {
 html[data-skin="terminal"] .ui-field__hint {
   color: var(--t-muted);
   font-family: var(--t-mono);
-  font-size: 9.5px;
+  font-size: 11.5px;
 }
 
 html[data-skin="terminal"] .dialog__actions {
@@ -1659,7 +1664,7 @@ html[data-skin="terminal"] .dialog__button {
   min-height: 34px;
   border: 1px solid var(--t-line);
   font-family: var(--t-mono);
-  font-size: 9.5px;
+  font-size: 10.5px;
   letter-spacing: 0.04em;
 }
 
@@ -1683,7 +1688,7 @@ html[data-skin="terminal"] .dialog__button--danger {
 html[data-skin="terminal"] .dialog__error {
   color: var(--t-red);
   font-family: var(--t-mono);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 html[data-skin="terminal"] .toast {
@@ -1767,6 +1772,13 @@ html[data-skin="terminal"] .toast {
   }
 }
 
+@media (max-width: 420px) {
+  .term-dots,
+  .term-bar-button--appearance {
+    display: none;
+  }
+}
+
 @media (max-width: 620px) {
   .term-titlebar {
     gap: 8px;
@@ -1779,12 +1791,12 @@ html[data-skin="terminal"] .toast {
 
   .term-bar-button {
     padding: 0 5px;
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .term-skins__option {
     padding: 4px 5px;
-    font-size: 8px;
+    font-size: 9px;
   }
 
   .term-palette__name {
@@ -1835,7 +1847,7 @@ html[data-skin="terminal"] .toast {
   .term-code__line {
     grid-template-columns: 30px minmax(0, 1fr);
     gap: 7px;
-    font-size: 10.5px;
+    font-size: 11.5px;
   }
 
   .term-statusbar__hint,
@@ -1850,7 +1862,7 @@ html[data-skin="terminal"] .toast {
 
   .term-log {
     padding: 8px 10px;
-    font-size: 10.5px;
+    font-size: 11.5px;
   }
 
   .term-prompt {
@@ -1869,6 +1881,6 @@ html[data-skin="terminal"] .toast {
 
   .term-button {
     padding: 0 8px;
-    font-size: 9px;
+    font-size: 10px;
   }
 }

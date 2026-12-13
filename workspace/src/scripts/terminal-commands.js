@@ -148,7 +148,7 @@ export async function executeCommand(raw, { state, ui }) {
       return {
         lines: [
           line("local-user", "accent"),
-          line("A browser profile. No account, no cloud, no sync.", "muted"),
+          line("A profile kept on this desk.", "muted"),
         ],
       };
 
@@ -363,10 +363,10 @@ export async function executeCommand(raw, { state, ui }) {
       return { lines: [], skipRender: true, focus: false };
 
     case "sudo":
-      return { lines: [line("No root here. This workspace never leaves the browser.", "warn")] };
+      return { lines: [line("No root here. The desk keeps its own books.", "warn")] };
 
     case "exit":
-      return { lines: [line("There is nowhere else to go. The desk is local.", "muted")] };
+      return { lines: [line("There is nowhere else to go. The desk is the whole address.", "muted")] };
 
     default:
       return {
