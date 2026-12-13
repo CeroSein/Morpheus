@@ -1,3 +1,7 @@
+---
+import { apps } from "../data/apps";
+---
+
 <header class="masthead">
   <div class="masthead__bar">
     <a class="brand" href="/" aria-label="Morpheus home">
@@ -50,5 +54,16 @@
     <a href="/skins/onebit/index.html">Desktop</a>
     <a href="/skins/zine/index.html">Zine</a>
     <a class="skinbar__all" href="/skins/index.html">All skins <span aria-hidden="true">&rarr;</span></a>
+  </nav>
+
+  <nav class="appbar" id="apps" aria-label="Morpheus apps">
+    <span class="appbar__label">Apps</span>
+    <a class="appbar__link appbar__link--current" href="/" aria-current="page">Catalog</a>
+    {apps.map((app) => (
+      <a class="appbar__link" href={app.href}>
+        {app.name}
+        <span class="appbar__role">{app.role}</span>
+      </a>
+    ))}
   </nav>
 </header>

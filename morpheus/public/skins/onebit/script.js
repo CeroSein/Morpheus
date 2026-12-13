@@ -82,9 +82,9 @@
 
   function defaultMessages() {
     return {
-      hero: "24 desks open. 0 tools published — first boot.",
-      index: "24 desks open. 0 tools published.",
-      family: "Open a shelf to filter the index. Nothing to install.",
+      hero: "24 desks open. 6 tools live. 18 Under Development & Stay Tuned.",
+      index: "24 desks open. 6 tools live.",
+      family: "Open a shelf to filter the index. Six tools are live.",
     };
   }
 
@@ -119,22 +119,22 @@
       const countText = `${hits} ${hits === 1 ? "desk" : "desks"}`;
       if (hits > 0) {
         const heroMessage = tokens.length
-          ? `${countText} match “${quoted}” on ${scope}. 0 tools published — in testing.`
-          : `${countText} on ${scope}. 0 tools published — in testing.`;
+          ? `${countText} match “${quoted}” on ${scope}. 6 tools live; the rest Under Development & Stay Tuned.`
+          : `${countText} on ${scope}. 6 tools live; the rest Under Development & Stay Tuned.`;
         if (searchMessage) searchMessage.textContent = heroMessage;
         if (indexStatus) indexStatus.textContent = tokens.length ? `${countText} match “${quoted}”.` : `${countText} on this shelf.`;
         if (familyStatus) {
           familyStatus.textContent = family
-            ? `Showing the ${familyName} shelf — ${hits} desks, 0 tools published.`
+            ? `Showing the ${familyName} shelf — ${hits} desks, 6 tools live overall.`
             : "Searching every shelf. Nothing to install.";
         }
         if (filterLabel) filterLabel.textContent = tokens.length ? quoted : familyName;
       } else {
         const miss = tokens.length
-          ? `No desk matches “${quoted}” on ${scope}. The catalog is still on press.`
-          : `The ${familyName} shelf is quiet right now. The catalog is still on press.`;
+          ? `No desk matches “${quoted}” on ${scope}. Try another task.`
+          : `The ${familyName} shelf is quiet right now.`;
         if (searchMessage) searchMessage.textContent = miss;
-        if (indexStatus) indexStatus.textContent = tokens.length ? "No matching desk. Still on press." : "No desks on this shelf yet.";
+        if (indexStatus) indexStatus.textContent = tokens.length ? "No matching desk. Try another task." : "No desks on this shelf yet.";
         if (familyStatus) familyStatus.textContent = miss;
         if (filterLabel) filterLabel.textContent = tokens.length ? quoted : familyName;
       }

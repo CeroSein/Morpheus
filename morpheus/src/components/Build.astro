@@ -10,28 +10,28 @@ const releaseTest = [
 
 const buildLog = [
   {
-    label: "Departments open",
-    meta: "24 of 24 indexed",
-    status: "Open",
+    label: "Departments indexed",
+    meta: "24 of 24 mapped",
+    status: "Indexed",
     tone: "open",
   },
   {
-    label: "Candidate testing",
-    meta: "Import, edit, export, reopen",
-    status: "In test",
-    tone: "test",
+    label: "Shipped tools",
+    meta: "Docs, Sheets, Slides, PDF, Whiteboard, Tools",
+    status: "6 live",
+    tone: "open",
   },
   {
-    label: "First tool entries",
-    meta: "Only after evidence is recorded",
-    status: "Waiting",
-    tone: "wait",
+    label: "Remaining desks",
+    meta: "Crossed out until they pass the desk test",
+    status: "On the bench",
+    tone: "test",
   },
   {
     label: "Personal workspace",
     meta: "Open from the masthead",
-    status: "Preview",
-    tone: "test",
+    status: "Live",
+    tone: "open",
   },
 ];
 ---
@@ -46,9 +46,9 @@ const buildLog = [
       Tested before listed.
     </h2>
     <p class="build__lede">
-      The 24 departments are open. The tool picks are still on the bench. Every
-      entry will publish only after a maintainer has opened it, used it on a real
-      file, and written down what happened.
+      Six tools are open now. The other eighteen desks stay visible, crossed
+      out, and searchable, so you can see what is being built without being sent
+      to a page that does not exist.
     </p>
   </div>
 
@@ -91,8 +91,8 @@ const buildLog = [
             </div>
           ))}
           <p class="panel__foot">
-            The empty shelf is the honest one. Tool picks arrive with evidence,
-            not promises.
+            Six entries have cleared the test. The rest are Under Development
+            &amp; Stay Tuned until they do.
           </p>
         </div>
       </div>
@@ -109,8 +109,8 @@ const buildLog = [
     <div class="rooms__back">
       <p class="rooms__label">Independent rooms</p>
       <p class="rooms__note">
-        Each tool will keep its own address, storage, and permissions. You
-        choose when to open it.
+        Each tool keeps its own address, storage, and permissions. You choose
+        when to open it.
       </p>
       <div class="rooms__props">
         <span>Own origin</span>

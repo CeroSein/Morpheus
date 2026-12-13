@@ -74,15 +74,15 @@
     if (searchMessage) {
       searchMessage.textContent =
         matches > 0
-          ? `${matches} ${matches === 1 ? "desk" : "desks"} match “${cleanQuery}” — 0 tools inked yet.`
-          : `No desk matches “${cleanQuery}” yet. The first tools are still on the drawing board.`;
+          ? `${matches} ${matches === 1 ? "desk" : "desks"} match “${cleanQuery}” — 6 tools open, 18 Under Development & Stay Tuned.`
+          : `No desk matches “${cleanQuery}” yet. Try another task, or browse all 24 desks.`;
     }
 
     if (indexStatus) {
       indexStatus.textContent =
         matches > 0
-          ? `${matches} ${matches === 1 ? "desk" : "desks"} match “${cleanQuery}”. 0 tools inked.`
-          : `No desk matches “${cleanQuery}”. 24 desks drawn, 0 tools inked.`;
+          ? `${matches} ${matches === 1 ? "desk" : "desks"} match “${cleanQuery}”.`
+          : `No desk matches “${cleanQuery}”. 24 desks drawn, 6 tools inked.`;
     }
 
     if (emptyNote) emptyNote.hidden = matches > 0;
@@ -149,21 +149,8 @@
     });
   });
 
-  /* A desk opens as a search for itself: honest, because there is nothing to open yet. */
-  desks.forEach((desk) => {
-    desk.addEventListener("click", () => {
-      const name = desk.dataset.name || "";
-      if (!searchInput) return;
-      searchInput.value = name;
-      applyFilter(name);
-      if (indexStatus) {
-        indexStatus.textContent = `${name} is still on the drawing board — 0 tools inked yet.`;
-      }
-      if (searchMessage) {
-        searchMessage.textContent = `“${name}” is being sketched. The first tools are still on the drawing board.`;
-      }
-    });
-  });
+  /* A desk opens its app when one is live. The unavailable ones are buttons;
+     the shared app script explains that they are Under Development. */
 
   if (showAllButton) {
     showAllButton.addEventListener("click", () => {
@@ -222,7 +209,7 @@
       clearStatus();
       if (joinStatus) {
         joinStatus.textContent =
-          "This is a sketch, so nothing was sent. When Issue 01 opens, the note will arrive once — no noise.";
+          "This is a sketch, so nothing was sent. When new tools open, the note will arrive once — no noise.";
       }
       joinForm.reset();
     });

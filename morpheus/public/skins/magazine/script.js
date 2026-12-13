@@ -55,13 +55,13 @@
     });
 
     if (hits === 0) {
-      announce(`No desk yet for “${value.trim()}”. The catalog is still on press.`);
+      announce(`No desk matches “${value.trim()}”. Try another task, or browse all 24 desks.`);
       return;
     }
 
     const label = hits === 1 ? "desk covers" : "desks cover";
     announce(
-      `${hits} ${label} “${value.trim()}”. The first tools are being tested; none are published yet.`,
+      `${hits} ${label} “${value.trim()}”. Six tools are open; the rest are Under Development & Stay Tuned.`,
     );
 
     if (scroll && indexSection) {
@@ -70,10 +70,11 @@
         block: "start",
       });
       const firstHit = departments.find((dept) => dept.classList.contains("is-hit"));
-      if (firstHit) {
+      const focusTarget = firstHit?.querySelector(".dept__hit") || firstHit;
+      if (focusTarget) {
         window.setTimeout(() => {
-          firstHit.setAttribute("tabindex", "-1");
-          firstHit.focus({ preventScroll: true });
+          focusTarget.setAttribute("tabindex", "-1");
+          focusTarget.focus({ preventScroll: true });
         }, reduceMotion.matches ? 0 : 450);
       }
     }
@@ -140,7 +141,7 @@
         joinInput.focus();
         return;
       }
-      joinStatus.textContent = "Noted. The first note arrives with Issue 01.";
+      joinStatus.textContent = "Noted. We will write when new tools open.";
       joinForm.reset();
     });
   }

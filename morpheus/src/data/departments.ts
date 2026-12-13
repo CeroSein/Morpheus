@@ -5,6 +5,8 @@ export type Department = {
   fullName: string;
   group: "Make" | "Documents" | "Files & code" | "Utilities";
   tasks: string[];
+  /** The shipped app this desk opens, when one is live. */
+  appId?: "tools" | "docs" | "sheets" | "slides" | "pdf" | "draw";
 };
 
 export const departments: Department[] = [
@@ -103,6 +105,7 @@ export const departments: Department[] = [
     fullName: "Document editing",
     group: "Documents",
     tasks: ["edit a docx", "write an essay", "fix a resume", "make a worksheet"],
+    appId: "docs",
   },
   {
     id: "spreadsheets",
@@ -111,6 +114,7 @@ export const departments: Department[] = [
     fullName: "Spreadsheets",
     group: "Documents",
     tasks: ["edit an xlsx", "change a formula", "build a budget", "grade a quiz"],
+    appId: "sheets",
   },
   {
     id: "presentations",
@@ -119,6 +123,7 @@ export const departments: Department[] = [
     fullName: "Presentations",
     group: "Documents",
     tasks: ["make a slide deck", "edit a pptx", "present a lesson", "plan a lesson"],
+    appId: "slides",
   },
   {
     id: "pdf-workbench",
@@ -127,6 +132,7 @@ export const departments: Department[] = [
     fullName: "PDF workbench",
     group: "Documents",
     tasks: ["merge pdfs", "fill a form", "sign a pdf", "ocr a scan"],
+    appId: "pdf",
   },
   {
     id: "whiteboard",
@@ -135,6 +141,7 @@ export const departments: Department[] = [
     fullName: "Freeform whiteboard",
     group: "Documents",
     tasks: ["sketch a board", "brainstorm ideas", "export a png"],
+    appId: "draw",
   },
   {
     id: "diagrams",
@@ -199,6 +206,7 @@ export const departments: Department[] = [
     fullName: "Everyday utility suite",
     group: "Utilities",
     tasks: ["convert a file", "generate a qr code", "count words", "format text"],
+    appId: "tools",
   },
 ];
 

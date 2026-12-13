@@ -19,6 +19,12 @@ function boot() {
   const pauseButton = document.getElementById("ticker-pause") as
     | HTMLButtonElement
     | null;
+  const developmentDialog = document.getElementById(
+    "development-dialog",
+  ) as HTMLDialogElement | null;
+  const developmentName = developmentDialog?.querySelector<HTMLElement>(
+    "[data-development-name]",
+  );
 
   if (!form || !input || !countEl || !countLabel || !list || !empty) {
     return;
@@ -204,6 +210,34 @@ function boot() {
 
   clearButton?.addEventListener("click", clearSearch);
   emptyClear?.addEventListener("click", clearSearch);
+
+  list
+    .querySelectorAll<HTMLButtonElement>("[data-development]")
+    .forEach((button) => {
+      button.addEventListener("click", () => {
+        if (!developmentDialog) {
+          window.alert("Under Development & Stay Tuned");
+          return;
+        }
+        if (developmentName) {
+          developmentName.textContent =
+            button.dataset.development || "This department";
+        }
+        developmentDialog.showModal();
+      });
+    });
+
+  developmentDialog?.addEventListener("click", (event) => {
+    if (event.target === developmentDialog) {
+      developmentDialog.close();
+    }
+  });
+
+  developmentDialog
+    ?.querySelectorAll<HTMLElement>("[data-dialog-close]")
+    .forEach((link) => {
+      link.addEventListener("click", () => developmentDialog.close());
+    });
 
   document.addEventListener("keydown", (event) => {
     if (

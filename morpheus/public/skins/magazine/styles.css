@@ -1381,17 +1381,54 @@ ul {
 }
 
 .dept {
-  display: grid;
-  grid-template-columns: 2.4rem minmax(0, 1fr);
-  align-items: baseline;
-  gap: 0.3rem;
-  padding: 0.52rem 0.4rem 0.52rem 0.15rem;
   border-bottom: var(--rule);
   transition:
     background 140ms ease,
     color 140ms ease,
     padding 140ms ease;
   scroll-margin-top: 1rem;
+}
+
+.dept__hit {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0.52rem 0.4rem 0.52rem 0.15rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: padding 140ms ease;
+}
+
+.dept__badge {
+  justify-self: end;
+  max-width: 11ch;
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-align: right;
+  text-transform: uppercase;
+  color: #6c6557;
+  white-space: normal;
+}
+
+.dept--under .dept__badge {
+  color: var(--pink-ink, #b3124f);
+}
+
+.dept:hover .dept__hit {
+  padding-left: 0.65rem;
+}
+
+.dept:hover .dept__badge {
+  color: var(--pink);
 }
 
 .dept__num {
@@ -1413,7 +1450,6 @@ ul {
 .dept:hover {
   background: var(--ink);
   color: var(--paper);
-  padding-left: 0.65rem;
 }
 
 .dept:hover .dept__num {
@@ -1423,12 +1459,19 @@ ul {
 .dept.is-hit {
   background: var(--pink);
   color: var(--ink);
+}
+
+.dept.is-hit .dept__hit {
   padding-left: 0.65rem;
 }
 
 .dept.is-hit .dept__num {
   color: var(--ink);
   font-weight: 700;
+}
+
+.dept.is-hit .dept__badge {
+  color: var(--ink);
 }
 
 .dept.is-muted {
@@ -2524,10 +2567,16 @@ ul {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .dept {
-    grid-template-columns: 2.2rem minmax(0, 1fr);
+  .dept__hit {
+    grid-template-columns: 2.2rem minmax(0, 1fr) auto;
     padding-top: 0.58rem;
     padding-bottom: 0.58rem;
+  }
+
+  .dept__badge {
+    display: block;
+    max-width: 9.5ch;
+    font-size: 0.5rem;
   }
 
   .index-foot {

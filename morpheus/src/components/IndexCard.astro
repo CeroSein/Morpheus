@@ -1,5 +1,6 @@
 ---
 import { departments } from "../data/departments";
+import { appsById } from "../data/apps";
 ---
 
 <aside class="index-wrap" aria-labelledby="index-title">
@@ -14,16 +15,45 @@ import { departments } from "../data/departments";
 
     <div class="index-card__body">
       <ol class="index-list" id="index-list" aria-label="Department index">
-        {departments.map((department) => (
-          <li
-            class="index-list__item"
-            data-search={`${department.number} ${department.name} ${department.fullName} ${department.group} ${department.tasks.join(" ")}`.toLowerCase()}
-          >
-            <span class="index-list__num" aria-hidden="true">{department.number}</span>
-            <span class="index-list__name">{department.name}</span>
-            <span class="index-list__tasks">{department.tasks.join(" · ")}</span>
-          </li>
-        ))}
+        {departments.map((department) => {
+          const app = department.appId ? appsById[department.appId] : undefined;
+          return (
+            <li
+              class:list={[
+                "index-list__item",
+                app ? "index-list__item--live" : "index-list__item--development",
+              ]}
+              data-search={`${department.number} ${department.name} ${department.fullName} ${department.group} ${department.tasks.join(" ")}`.toLowerCase()}
+            >
+              {app ? (
+                <a
+                  class="index-list__hit"
+                  href={app.href}
+                  aria-label={`${department.name} — open ${app.name}`}
+                >
+                  <span class="index-list__num" aria-hidden="true">{department.number}</span>
+                  <span class="index-list__name">{department.name}</span>
+                  <span class="index-list__tasks">{department.tasks.join(" · ")}</span>
+                  <span class="index-list__state">Open</span>
+                  <span class="index-list__arrow" aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <button
+                  class="index-list__hit"
+                  type="button"
+                  data-development={department.name}
+                  aria-haspopup="dialog"
+                  aria-controls="development-dialog"
+                >
+                  <span class="index-list__num" aria-hidden="true">{department.number}</span>
+                  <span class="index-list__name">{department.name}</span>
+                  <span class="index-list__tasks">{department.tasks.join(" · ")}</span>
+                  <span class="index-list__state">Under Development &amp; Stay Tuned</span>
+                </button>
+              )}
+            </li>
+          );
+        })}
       </ol>
 
       <div class="index-empty" id="index-empty" hidden>
@@ -35,10 +65,10 @@ import { departments } from "../data/departments";
     </div>
 
     <div class="index-card__note">
-      <p class="index-card__note-title">The catalog is being built</p>
+      <p class="index-card__note-title">Six tools are open</p>
       <p>
-        Departments are open now. Tool picks arrive only after we have tested
-        them ourselves.
+        Docs, Sheets, Slides, PDF, Whiteboard, and Tools open now. Every other
+        desk is <strong>Under Development &amp; Stay Tuned</strong>.
       </p>
     </div>
 
@@ -76,3 +106,36 @@ import { departments } from "../data/departments";
     </div>
   </div>
 </aside>
+
+<dialog
+  class="development-dialog"
+  id="development-dialog"
+  aria-labelledby="development-dialog-title"
+>
+  <form method="dialog" class="development-dialog__form">
+    <p class="development-dialog__eyebrow">Morpheus · work in progress</p>
+    <h2 class="development-dialog__title" id="development-dialog-title">
+      Under Development &amp; Stay Tuned
+    </h2>
+    <p class="development-dialog__copy">
+      <strong data-development-name>This department</strong> is still on the
+      bench. It stays in the index so you can see where it belongs, but it will
+      not open until it has passed the desk test.
+    </p>
+    <p class="development-dialog__meta">
+      Six tools are open now: Docs, Sheets, Slides, PDF, Whiteboard, and Tools.
+    </p>
+    <div class="development-dialog__actions">
+      <button class="development-dialog__button" value="close" type="submit">
+        Keep browsing
+      </button>
+      <a
+        class="development-dialog__button development-dialog__button--bright"
+        href="#apps"
+        data-dialog-close
+      >
+        See the open apps <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </form>
+</dialog>

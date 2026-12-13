@@ -90,7 +90,7 @@
       </nav>
 
       <div class="menubar__right">
-        <span class="menubar__count">24 desks <i aria-hidden="true">·</i> 0 tools</span>
+        <span class="menubar__count">24 desks <i aria-hidden="true">·</i> 6 tools</span>
         <a class="menubar__skins" href="../index.html">Skins</a>
         <time class="menubar__clock" data-clock>09:41 AM</time>
       </div>
@@ -165,7 +165,7 @@
               <p class="hero__hint">Press <kbd>/</kbd> to search. Press <kbd>Esc</kbd> to clear.</p>
               <p class="hero__status" data-search-status role="status" aria-live="polite">
                 <span class="statusdot" aria-hidden="true"></span>
-                <span data-search-message>24 desks open. 0 tools published — first boot.</span>
+                <span data-search-message>24 desks open. 6 tools live. 18 Under Development &amp; Stay Tuned.</span>
               </p>
               <div class="quicktasks" aria-label="Try a task">
                 <span>Try</span>
@@ -245,16 +245,17 @@
                 <li><time>09:41:03</time><span>Reference laptop checked: Intel i5, 8 GB RAM.</span></li>
                 <li><time>09:41:07</time><span>Fast PDF enters the desk test: merge, split, fill.</span></li>
                 <li><time>09:41:12</time><span>Everyday utilities queued for a real scan.</span></li>
-                <li><time>09:41:18</time><span>0 tools published. The shelf is deliberately short.</span></li>
+                <li><time>09:41:18</time><span>6 tools published. The shelf stays deliberately short.</span></li>
               </ol>
               <p class="build__note">
-                The catalog looks empty because it is. The first tools will arrive when they have earned the ink.
+                Six tools are live. The other eighteen are Under Development &amp; Stay Tuned, still visible until they
+                have earned the ink.
               </p>
-              <a class="textbtn" href="#help">Why the catalog is empty <span aria-hidden="true">→</span></a>
+              <a class="textbtn" href="#help">Why are some desks crossed out? <span aria-hidden="true">→</span></a>
             </div>
             <div class="window__status">
               <span>Ready</span>
-              <span>On press</span>
+              <span>6 tools live</span>
               <span class="window__status-end">Live</span>
             </div>
           </section>
@@ -274,7 +275,7 @@
               </div>
               <dl class="system__list">
                 <div><dt>Desks</dt><dd>24</dd></div>
-                <div><dt>Published</dt><dd>0</dd></div>
+                <div><dt>Published</dt><dd>6</dd></div>
                 <div><dt>Files</dt><dd>Local</dd></div>
                 <div><dt>Account</dt><dd>None</dd></div>
                 <div><dt>Network</dt><dd>Optional</dd></div>
@@ -285,7 +286,7 @@
                 <span></span><span></span><span></span><span></span><span></span><span></span>
                 <span></span><span></span><span></span><span></span><span></span><span></span>
               </div>
-              <p class="system__caption"><span>24 open</span><span>0 tools online</span></p>
+              <p class="system__caption"><span>24 open</span><span>6 tools online</span></p>
             </div>
             <div class="window__status">
               <span>Ready</span>
@@ -302,7 +303,7 @@
             <div class="folders__head">
               <h2 class="visually-hidden" id="folders-title">Browse the desk families</h2>
               <p>24 departments. Six shelves.</p>
-              <span>0 tools</span>
+              <span>6 tools</span>
             </div>
             <div class="folders">
               <button class="folder" type="button" data-family="docs" aria-pressed="false">
@@ -341,7 +342,7 @@
             </p>
             <div class="window__status">
               <span>24 items</span>
-              <span class="window__status-end">0 published</span>
+              <span class="window__status-end">6 live</span>
             </div>
           </section>
 
@@ -378,17 +379,17 @@
               <span class="window__close" aria-hidden="true"></span>
             </div>
             <div class="next">
-              <p class="next__issue">Issue 01</p>
-              <h2 class="next__title" id="next-title">The first tools are on press.</h2>
+              <p class="next__issue">Issue 02</p>
+              <h2 class="next__title" id="next-title">Eighteen desks on the bench.</h2>
               <p class="next__copy">
-                When a tool clears the desk test, it opens here with the file types it accepts, the hardware it needs,
-                and the person who made it.
+                The remaining desks are Under Development &amp; Stay Tuned. They stay visible and searchable while
+                they are being built.
               </p>
               <a class="textbtn" href="#build">What counts as ready? <span aria-hidden="true">→</span></a>
             </div>
             <div class="window__status">
-              <span>On press</span>
-              <span class="window__status-end">Soon</span>
+              <span>Under Development</span>
+              <span class="window__status-end">Stay Tuned</span>
             </div>
           </section>
         </div>
@@ -402,7 +403,7 @@
           <div class="index__bar">
             <div>
               <h2 class="window__heading window__heading--index" id="index-title">The dream desk index.</h2>
-              <p class="index__sub">24 departments. 0 tools published. Start with the work, not the software.</p>
+              <p class="index__sub">24 departments. 6 tools live. 18 Under Development &amp; Stay Tuned.</p>
             </div>
             <div class="index__tools">
               <span data-filter-label>All desks</span>
@@ -410,129 +411,153 @@
             </div>
           </div>
           <div class="index__grid" data-index>
-            <button class="file" type="button" data-name="Video editing" data-family="motion" data-tasks="trim a video cut a clip captions export">
+            <button class="file file--under" data-name="Video editing" data-family="motion" data-tasks="trim a video cut a clip captions export" type="button" data-unavailable="Video editing">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span class="file__name">Video editing</span>
+              <span class="file__name m-strike">Video editing</span>
               <span class="file__num">01</span>
+              <span class="file__state">Under Development &amp; Stay Tuned</span>
             </button>
-            <button class="file" type="button" data-name="Motion graphics" data-family="motion" data-tasks="animate a title motion titles overlays">
+            <button class="file file--under" data-name="Motion graphics" data-family="motion" data-tasks="animate a title motion titles overlays" type="button" data-unavailable="Motion graphics">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span class="file__name">Motion graphics</span>
+              <span class="file__name m-strike">Motion graphics</span>
               <span class="file__num">02</span>
+              <span class="file__state">Under Development &amp; Stay Tuned</span>
             </button>
-            <button class="file" type="button" data-name="2D animation" data-family="motion" data-tasks="animate a drawing frame by frame cartoon">
+            <button class="file file--under" data-name="2D animation" data-family="motion" data-tasks="animate a drawing frame by frame cartoon" type="button" data-unavailable="2D animation">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span class="file__name">2D animation</span>
+              <span class="file__name m-strike">2D animation</span>
               <span class="file__num">03</span>
+              <span class="file__state">Under Development &amp; Stay Tuned</span>
             </button>
-            <button class="file" type="button" data-name="3D modelling" data-family="motion" data-tasks="build a model 3d print object">
+            <button class="file file--under" data-name="3D modelling" data-family="motion" data-tasks="build a model 3d print object" type="button" data-unavailable="3D modelling">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span class="file__name">3D modelling</span>
+              <span class="file__name m-strike">3D modelling</span>
               <span class="file__num">04</span>
+              <span class="file__state">Under Development &amp; Stay Tuned</span>
             </button>
-            <button class="file" type="button" data-name="Parametric CAD" data-family="motion" data-tasks="measure a part technical drawing cad">
+            <button class="file file--under" data-name="Parametric CAD" data-family="motion" data-tasks="measure a part technical drawing cad" type="button" data-unavailable="Parametric CAD">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span class="file__name">Parametric CAD</span>
+              <span class="file__name m-strike">Parametric CAD</span>
               <span class="file__num">05</span>
+              <span class="file__state">Under Development &amp; Stay Tuned</span>
             </button>
-            <button class="file" type="button" data-name="Image editing" data-family="pictures" data-tasks="crop a photo retouch an image resize">
+            <button class="file file--under" data-name="Image editing" data-family="pictures" data-tasks="crop a photo retouch an image resize" type="button" data-unavailable="Image editing">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span class="file__name">Image editing</span>
+              <span class="file__name m-strike">Image editing</span>
               <span class="file__num">06</span>
+              <span class="file__state">Under Development &amp; Stay Tuned</span>
             </button>
-            <button class="file" type="button" data-name="PSD editing" data-family="pictures" data-tasks="open a psd layered image">
+            <button class="file file--under" data-name="PSD editing" data-family="pictures" data-tasks="open a psd layered image" type="button" data-unavailable="PSD editing">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span class="file__name">PSD editing</span>
+              <span class="file__name m-strike">PSD editing</span>
               <span class="file__num">07</span>
+              <span class="file__state">Under Development &amp; Stay Tuned</span>
             </button>
-            <button class="file" type="button" data-name="Vector graphics" data-family="pictures" data-tasks="draw a logo svg vector">
+            <button class="file file--under" data-name="Vector graphics" data-family="pictures" data-tasks="draw a logo svg vector" type="button" data-unavailable="Vector graphics">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span class="file__name">Vector graphics</span>
+              <span class="file__name m-strike">Vector graphics</span>
               <span class="file__num">08</span>
+              <span class="file__state">Under Development &amp; Stay Tuned</span>
             </button>
-            <button class="file" type="button" data-name="Interface design" data-family="pictures" data-tasks="mock up an app screen ui design">
+            <button class="file file--under" data-name="Interface design" data-family="pictures" data-tasks="mock up an app screen ui design" type="button" data-unavailable="Interface design">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span class="file__name">Interface design</span>
+              <span class="file__name m-strike">Interface design</span>
               <span class="file__num">09</span>
+              <span class="file__state">Under Development &amp; Stay Tuned</span>
             </button>
-            <button class="file" type="button" data-name="Audio editing" data-family="sound" data-tasks="tune a recording clean audio podcast">
+            <button class="file file--under" data-name="Audio editing" data-family="sound" data-tasks="tune a recording clean audio podcast" type="button" data-unavailable="Audio editing">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span class="file__name">Audio editing</span>
+              <span class="file__name m-strike">Audio editing</span>
               <span class="file__num">10</span>
+              <span class="file__state">Under Development &amp; Stay Tuned</span>
             </button>
-            <button class="file" type="button" data-name="Music production" data-family="sound" data-tasks="make a beat record music">
+            <button class="file file--under" data-name="Music production" data-family="sound" data-tasks="make a beat record music" type="button" data-unavailable="Music production">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span class="file__name">Music production</span>
+              <span class="file__name m-strike">Music production</span>
               <span class="file__num">11</span>
+              <span class="file__state">Under Development &amp; Stay Tuned</span>
             </button>
-            <button class="file" type="button" data-name="Document editing" data-family="docs" data-tasks="edit a docx write an essay outline an essay">
+            <a class="file file--open" data-name="Document editing" data-family="docs" data-tasks="edit a docx write an essay outline an essay" href="https://morpheus-docs-cero.pages.dev/">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
               <span class="file__name">Document editing</span>
               <span class="file__num">12</span>
-            </button>
-            <button class="file" type="button" data-name="Spreadsheets" data-family="docs" data-tasks="open a csv sort a sheet budget">
+            <span class="file__state">Open</span>
+            </a>
+            <a class="file file--open" data-name="Spreadsheets" data-family="docs" data-tasks="open a csv sort a sheet budget" href="https://morpheus-spreadsheet-cero.pages.dev/">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
               <span class="file__name">Spreadsheets</span>
               <span class="file__num">13</span>
-            </button>
-            <button class="file" type="button" data-name="Presentations" data-family="docs" data-tasks="make a slide deck a lesson">
+            <span class="file__state">Open</span>
+            </a>
+            <a class="file file--open" data-name="Presentations" data-family="docs" data-tasks="make a slide deck a lesson" href="https://morpheus-slides-cero.pages.dev/">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
               <span class="file__name">Presentations</span>
               <span class="file__num">14</span>
-            </button>
-            <button class="file" type="button" data-name="PDF workbench" data-family="docs" data-tasks="merge PDFs split a pdf fill a form scan">
+            <span class="file__state">Open</span>
+            </a>
+            <a class="file file--open" data-name="PDF workbench" data-family="docs" data-tasks="merge PDFs split a pdf fill a form scan" href="https://morpheus-pdf-cero.pages.dev/">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
               <span class="file__name">PDF workbench</span>
               <span class="file__num">15</span>
-            </button>
-            <button class="file" type="button" data-name="Whiteboard" data-family="plans" data-tasks="sketch an idea brainstorm together">
+            <span class="file__state">Open</span>
+            </a>
+            <a class="file file--open" data-name="Whiteboard" data-family="plans" data-tasks="sketch an idea brainstorm together" href="https://morpheus-draw-cero.pages.dev/">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
               <span class="file__name">Whiteboard</span>
               <span class="file__num">16</span>
-            </button>
-            <button class="file" type="button" data-name="Diagrams" data-family="plans" data-tasks="draw a diagram flowchart map">
+            <span class="file__state">Open</span>
+            </a>
+            <button class="file file--under" data-name="Diagrams" data-family="plans" data-tasks="draw a diagram flowchart map" type="button" data-unavailable="Diagrams">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span class="file__name">Diagrams</span>
+              <span class="file__name m-strike">Diagrams</span>
               <span class="file__num">17</span>
+              <span class="file__state">Under Development &amp; Stay Tuned</span>
             </button>
-            <button class="file" type="button" data-name="Mind mapping" data-family="plans" data-tasks="map an essay plan a project ideas">
+            <button class="file file--under" data-name="Mind mapping" data-family="plans" data-tasks="map an essay plan a project ideas" type="button" data-unavailable="Mind mapping">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span class="file__name">Mind mapping</span>
+              <span class="file__name m-strike">Mind mapping</span>
               <span class="file__num">18</span>
+              <span class="file__state">Under Development &amp; Stay Tuned</span>
             </button>
-            <button class="file" type="button" data-name="File explorer" data-family="plans" data-tasks="organize a folder rename files archive">
+            <button class="file file--under" data-name="File explorer" data-family="plans" data-tasks="organize a folder rename files archive" type="button" data-unavailable="File explorer">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span class="file__name">File explorer</span>
+              <span class="file__name m-strike">File explorer</span>
               <span class="file__num">19</span>
+              <span class="file__state">Under Development &amp; Stay Tuned</span>
             </button>
-            <button class="file" type="button" data-name="Code projects" data-family="code" data-tasks="open a repo edit code run a project">
+            <button class="file file--under" data-name="Code projects" data-family="code" data-tasks="open a repo edit code run a project" type="button" data-unavailable="Code projects">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span class="file__name">Code projects</span>
+              <span class="file__name m-strike">Code projects</span>
               <span class="file__num">20</span>
+              <span class="file__state">Under Development &amp; Stay Tuned</span>
             </button>
-            <button class="file" type="button" data-name="Live coding" data-family="code" data-tasks="try an idea sketch code in the browser">
+            <button class="file file--under" data-name="Live coding" data-family="code" data-tasks="try an idea sketch code in the browser" type="button" data-unavailable="Live coding">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span class="file__name">Live coding</span>
+              <span class="file__name m-strike">Live coding</span>
               <span class="file__num">21</span>
+              <span class="file__state">Under Development &amp; Stay Tuned</span>
             </button>
-            <button class="file" type="button" data-name="Game development" data-family="code" data-tasks="make a game game jam sprite">
+            <button class="file file--under" data-name="Game development" data-family="code" data-tasks="make a game game jam sprite" type="button" data-unavailable="Game development">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span class="file__name">Game development</span>
+              <span class="file__name m-strike">Game development</span>
               <span class="file__num">22</span>
+              <span class="file__state">Under Development &amp; Stay Tuned</span>
             </button>
-            <button class="file" type="button" data-name="Level design" data-family="code" data-tasks="build a level map a world">
+            <button class="file file--under" data-name="Level design" data-family="code" data-tasks="build a level map a world" type="button" data-unavailable="Level design">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span class="file__name">Level design</span>
+              <span class="file__name m-strike">Level design</span>
               <span class="file__num">23</span>
+              <span class="file__state">Under Development &amp; Stay Tuned</span>
             </button>
-            <button class="file" type="button" data-name="Everyday utilities" data-family="plans" data-tasks="convert a file clean a scan rename files">
+            <a class="file file--open" data-name="Everyday utilities" data-family="plans" data-tasks="convert a file clean a scan rename files" href="https://morpheus-tools-cero.pages.dev/">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
               <span class="file__name">Everyday utilities</span>
               <span class="file__num">24</span>
-            </button>
+            <span class="file__state">Open</span>
+            </a>
           </div>
           <div class="window__status">
-            <span data-index-status>24 desks open. 0 tools published.</span>
+            <span data-index-status>24 desks open. 6 tools live.</span>
             <span class="window__status-end">Disk: yours</span>
           </div>
         </section>
@@ -546,7 +571,7 @@
           <div class="help">
             <div class="help__head">
               <h2 class="window__heading" id="help-title">Questions, answered.</h2>
-              <p class="window__lede">The fine print of a small desk. The longer version will sit on every tool page.</p>
+              <p class="window__lede">The fine print of a small desk. The longer version sits on every tool page.</p>
             </div>
             <div class="help__grid">
               <details>
@@ -562,8 +587,8 @@
                 <p>Nowhere by default. Tools are meant to run locally in your browser, and the result downloads to your machine. If a tool ever needs a server, its page will say so plainly.</p>
               </details>
               <details>
-                <summary><span>Why is the catalog empty?</span><span class="faq__mark" aria-hidden="true"></span></summary>
-                <p>Because each tool has to pass the desk test first: a real file, a real task, a low-end laptop, and a result you can keep. The first entries are being tested now.</p>
+                <summary><span>Why are some desks crossed out?</span><span class="faq__mark" aria-hidden="true"></span></summary>
+                <p>Because each tool has to pass the desk test first: a real file, a real task, a low-end laptop, and a result you can keep. Six tools have cleared it. The other eighteen are Under Development &amp; Stay Tuned.</p>
               </details>
               <details>
                 <summary><span>What is a subdomain?</span><span class="faq__mark" aria-hidden="true"></span></summary>
@@ -571,7 +596,7 @@
               </details>
               <details>
                 <summary><span>Will it run on an old laptop?</span><span class="faq__mark" aria-hidden="true"></span></summary>
-                <p>The catalog is built to stay light. Every listing will state the browser, memory, and graphics it needs, so you can check before you open a heavy tool.</p>
+                <p>The catalog is built to stay light. Every live listing states the browser, memory, and graphics it needs, so you can check before you open a heavy tool.</p>
               </details>
             </div>
           </div>
@@ -591,33 +616,33 @@
             <h2 class="visually-hidden" id="recent-title">Recently on the desk</h2>
             <div class="recent__file">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span><strong>PDF workbench</strong><small>In testing · today, 9:28 AM</small></span>
+              <span><strong>PDF workbench</strong><small>Open · today, 9:28 AM</small></span>
             </div>
             <div class="recent__file">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span><strong>Image editing</strong><small>In testing · today, 9:15 AM</small></span>
+              <span><strong>Image editing</strong><small>Under Development · 9:15 AM</small></span>
             </div>
             <div class="recent__file">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span><strong>Everyday utilities</strong><small>Waiting · yesterday</small></span>
+              <span><strong>Everyday utilities</strong><small>Open · yesterday</small></span>
             </div>
             <div class="recent__file">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span><strong>Presentations</strong><small>Waiting · yesterday</small></span>
+              <span><strong>Presentations</strong><small>Open · yesterday</small></span>
             </div>
             <div class="recent__file">
               <svg class="icon" aria-hidden="true"><use href="#i-doc" /></svg>
-              <span><strong>Personal workspace</strong><small>Later · after Issue 01</small></span>
+              <span><strong>Personal workspace</strong><small>Live · open now</small></span>
             </div>
             <div class="recent__next">
               <p>Next on the desk</p>
-              <strong>Issue 01</strong>
-              <span>The first tools are on press.</span>
+              <strong>Issue 02</strong>
+              <span>Eighteen desks on the bench.</span>
             </div>
           </div>
           <div class="window__status">
             <span>5 items</span>
-            <span>0 published</span>
+            <span>6 tools live</span>
             <span class="window__status-end">Disk: yours</span>
           </div>
         </section>
@@ -662,7 +687,7 @@
           </div>
           <div class="window__status">
             <span>© 2026 Morpheus</span>
-            <span>MOR-2026-00</span>
+            <span>MOR-2026-01</span>
             <span class="window__status-end">Made for the open web</span>
           </div>
         </footer>
@@ -670,5 +695,6 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="../../morpheus-apps.js" data-app="catalog" defer></script>
   </body>
 </html>

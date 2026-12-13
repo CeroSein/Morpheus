@@ -1150,6 +1150,7 @@ svg {
   font-size: 0.88rem;
   line-height: 1.35;
   text-align: left;
+  text-decoration: none;
   break-inside: avoid;
   transition:
     background 80ms steps(2, end),
@@ -1172,6 +1173,19 @@ svg {
   font-size: 0.7rem;
   line-height: 1.4;
   white-space: nowrap;
+}
+
+.file__state {
+  max-width: 10ch;
+  margin-left: 0.3rem;
+  font-family: var(--px);
+  font-size: 0.56rem;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+  text-align: right;
+  text-transform: uppercase;
+  white-space: normal;
+  opacity: 0.68;
 }
 
 .file:hover,

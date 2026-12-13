@@ -107,6 +107,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <FileLayer />
         <ThemeSync />
         {SiteAnalytics ? <SiteAnalytics /> : null}
+        <script src="/morpheus-apps.js" data-app="tools" defer />
       </body>
     </html>
   );

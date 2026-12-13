@@ -1,3 +1,7 @@
+---
+import { apps } from "../data/apps";
+---
+
 <footer class="footer">
   <nav class="footer__nav" aria-label="Footer">
     <a href="#index-card">
@@ -41,10 +45,18 @@
     </div>
 
     <div class="footer__status">
-      <p class="footer__status-title">The catalog is being built</p>
+      <p class="footer__status-title">Six tools open · eighteen on the bench</p>
       <p class="footer__serial">MOR&ndash;2026&ndash;01</p>
     </div>
   </div>
+
+  <nav class="footer__apps" aria-label="Morpheus apps">
+    <span class="footer__apps-label">Apps</span>
+    <a href="/" aria-current="page">Catalog</a>
+    {apps.map((app) => (
+      <a href={app.href}>{app.name}</a>
+    ))}
+  </nav>
 
   <div class="footer__legal">
     <p>
