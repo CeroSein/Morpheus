@@ -1,5 +1,11 @@
 Yoooooo
 
+## Licensing
+
+The [MIT License](LICENSE) applies to original Morpheus code owned by CeroSein.
+
+Each imported app keeps its upstream license, including when distributed here with Morpheus modifications. Bundled libraries, fonts, icons, stencils, and templates retain their own licenses and copyright notices. The credits table below links to the applicable terms for each app.
+
 ## Morpheus tools and credits
 
 Morpheus brings browser tools together and maintains their hosting integrations. Each app retains its upstream authorship and applicable licenses.
